@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>مكتبة قصص الأطفال – غلوج يوسف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF6E9; --bg2:#FFEDD3; --surface:#FFFFFF; --surface2:#FFF1DC;
+  --ink:#2B2118; --ink2:#6B5B4A; --line:#F0DCC0;
+  --coral:#E8501E; --coral-d:#C73E12; --teal:#0E7C74; --teal-soft:#D9F2EE;
+  --sun:#F5A800; --sun-soft:#FDEBC8; --sky:#1D6FB8; --sky-soft:#DCEEFF;
+  --pink:#D6336C; --pink-soft:#FCE0EC; --green:#3E8914; --green-soft:#E4F3D3;
+  --shadow:0 6px 20px rgba(120,66,10,.13); --shadow-lg:0 14px 34px rgba(120,66,10,.18);
+  --r-lg:22px; --r-md:16px; --r-sm:10px;
+}
+[data-theme="dark"]{
+  --bg:#171310; --bg2:#211A15; --surface:#26201B; --surface2:#2E2721;
+  --ink:#FFF3E2; --ink2:#CBB99F; --line:#453A2F;
+  --coral:#FF7A4D; --coral-d:#FF9A76; --teal:#3EC6BB; --teal-soft:#173F3B;
+  --sun:#FFC53D; --sun-soft:#4A3A10; --sky:#5FA8E8; --sky-soft:#1C3550;
+  --pink:#F06A9B; --pink-soft:#47202F; --green:#7BC950; --green-soft:#2C4418;
+  --shadow:0 6px 20px rgba(0,0,0,.4); --shadow-lg:0 14px 34px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px}
+h1,h2,h3,.display{font-family:'Baloo Bhaijaan 2','Cairo',sans-serif;line-height:1.3;margin:0}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea{font-family:inherit}
+button,select,input,textarea{font-size:1rem}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:44px}
+a{color:var(--sky)}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:60;background:var(--surface);border-bottom:3px solid var(--sun);box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.topbar-in{display:flex;align-items:center;gap:10px;padding:8px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-inline-end:auto}
+.brand-mark{width:48px;height:48px;flex:none;border-radius:14px;background:var(--coral);display:grid;place-items:center;box-shadow:var(--shadow)}
+.brand-mark svg{width:30px;height:30px}
+.brand b{font-family:'Baloo Bhaijaan 2';font-size:1.25rem;display:block;line-height:1.2}
+.brand small{color:var(--ink2);font-size:.78rem;font-weight:700}
+nav.mainnav{display:flex;gap:4px;flex-wrap:wrap;order:3;width:100%}
+nav.mainnav button{background:transparent;border:0;border-radius:999px;padding:8px 14px;font-weight:800;color:var(--ink2);cursor:pointer;min-height:44px}
+nav.mainnav button[aria-current="page"]{background:var(--coral);color:#fff}
+nav.mainnav button:hover{color:var(--coral)}
+nav.mainnav button[aria-current="page"]:hover{color:#fff}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--surface2);cursor:pointer;display:grid;place-items:center;font-size:1.15rem;flex:none}
+@media(min-width:860px){nav.mainnav{order:0;width:auto}}
+/* ===== Banner ===== */
+.banner{margin:18px 0 6px;border-radius:28px;background:var(--coral);color:#fff;position:relative;overflow:hidden;padding:30px 24px 34px;box-shadow:var(--shadow-lg)}
+.banner::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.28) 2.2px,transparent 2.6px),radial-gradient(rgba(255,214,120,.5) 1.6px,transparent 2px);background-size:56px 56px,34px 34px;background-position:0 0,14px 18px;opacity:.55}
+.banner>*{position:relative}
+.banner .kicker{display:inline-block;background:#fff;color:var(--coral-d);font-weight:900;font-size:.82rem;padding:4px 14px;border-radius:999px}
+.banner h1{font-size:clamp(1.7rem,5.5vw,2.9rem);margin:12px 0 8px;font-weight:800}
+.banner p{margin:0 0 18px;max-width:56ch;font-size:1.05rem;color:#FFE9DC}
+.banner .cta-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:10px 22px;font-weight:900;cursor:pointer;text-decoration:none;min-height:48px;font-size:1rem;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn-white{background:#fff;color:var(--coral-d)}
+.btn-ghost{background:rgba(255,255,255,.16);color:#fff;border:2px solid rgba(255,255,255,.65)}
+.btn-coral{background:var(--coral);color:#fff}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-outline{background:var(--surface);color:var(--ink);border:2px solid var(--line)}
+.btn-danger{background:#B3261E;color:#fff}
+.btn-sm{padding:6px 16px;min-height:40px;font-size:.92rem}
+.banner-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.banner-stats span{background:rgba(0,0,0,.18);border-radius:12px;padding:6px 14px;font-weight:800;font-size:.92rem}
+/* ===== Rows ===== */
+.row-head{display:flex;align-items:center;gap:10px;margin:26px 0 12px}
+.row-head h2{font-size:1.45rem;font-weight:800}
+.row-head .dot{width:14px;height:14px;border-radius:4px;flex:none}
+.row-arrows{margin-inline-start:auto;display:flex;gap:6px}
+.arrow-btn{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--surface);cursor:pointer;font-size:1.2rem;display:grid;place-items:center;color:var(--ink)}
+.arrow-btn:hover{border-color:var(--coral);color:var(--coral)}
+.hrow{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 16px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.hrow .card{flex:0 0 218px;scroll-snap-align:start}
+@media(max-width:560px){.hrow .card{flex-basis:172px}}
+/* ===== Cards ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;padding-bottom:8px}
+@media(max-width:560px){.grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;text-align:start;width:100%;padding:0;cursor:pointer;color:var(--ink)}
+.card:hover{border-color:var(--sun);transform:translateY(-3px)}
+.card{transition:transform .18s,border-color .18s}
+.cover{aspect-ratio:4/3;position:relative;display:grid;place-items:center;overflow:hidden}
+.cover svg.art{width:78%;height:78%}
+.cover .dur{position:absolute;bottom:8px;inset-inline-start:8px;background:rgba(20,12,4,.78);color:#fff;font-size:.78rem;font-weight:800;border-radius:999px;padding:2px 10px}
+.cover .fav-dot{position:absolute;top:8px;inset-inline-end:8px;width:38px;height:38px;min-height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);cursor:pointer;font-size:1.05rem;display:grid;place-items:center;color:#B3261E;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.cover .sample-tag{position:absolute;top:8px;inset-inline-start:8px;background:var(--sun);color:#3A2A00;font-size:.72rem;font-weight:900;border-radius:999px;padding:2px 10px}
+.card-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:5px;flex:1}
+.card-body h3{font-size:1.06rem;font-weight:700}
+.card-body .pub{color:var(--ink2);font-size:.85rem;font-weight:700}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.chip{font-size:.75rem;font-weight:800;border-radius:999px;padding:2px 10px;background:var(--teal-soft);color:var(--teal)}
+.chip.sun{background:var(--sun-soft);color:#8A5E00}
+[data-theme="dark"] .chip.sun{color:var(--sun)}
+.chip.pink{background:var(--pink-soft);color:var(--pink)}
+.chip.sky{background:var(--sky-soft);color:var(--sky)}
+/* ===== Toolbar / forms ===== */
+.toolbar{background:var(--surface);border:2px solid var(--line);border-radius:var(--r-lg);padding:16px;box-shadow:var(--shadow);display:grid;gap:12px;margin:16px 0 20px}
+.toolbar .trow{display:flex;gap:10px;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:150px}
+.field label{font-weight:800;font-size:.88rem}
+.field input,.field select,.field textarea{border:2px solid var(--line);border-radius:var(--r-sm);padding:9px 12px;background:var(--surface);color:var(--ink);width:100%}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid var(--sun-soft);border-color:var(--sun)}
+.searchbox{flex:2;min-width:220px}
+/* ===== Views ===== */
+.view{display:none;padding-bottom:44px}
+.view.active{display:block}
+.page-title{font-size:1.8rem;font-weight:800;margin:22px 0 4px}
+.page-sub{color:var(--ink2);margin:0 0 8px;font-weight:600}
+.empty{background:var(--surface);border:2px dashed var(--line);border-radius:var(--r-lg);padding:28px;text-align:center;color:var(--ink2);font-weight:700}
+/* ===== Story page ===== */
+.story-layout{display:grid;gap:20px;margin-top:18px}
+@media(min-width:920px){.story-layout{grid-template-columns:1fr 320px}}
+.player{background:#14100C;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-lg);aspect-ratio:16/9;display:grid;place-items:center;position:relative}
+.player iframe,.player video{width:100%;height:100%;border:0;display:block}
+.player .no-video{text-align:center;color:#FFE9DC;padding:20px}
+.player .no-video .big{font-size:3rem}
+.meta-card{background:var(--surface);border:2px solid var(--line);border-radius:var(--r-lg);padding:18px;box-shadow:var(--shadow);margin-top:16px}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.meta-grid div{background:var(--surface2);border-radius:var(--r-sm);padding:8px 12px}
+.meta-grid b{display:block;font-size:.8rem;color:var(--ink2)}
+.meta-grid span{font-weight:800}
+.share-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.share-btn{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:8px 16px;font-weight:900;text-decoration:none;color:#fff;min-height:44px;font-size:.92rem}
+.sh-wa{background:#1FA855}.sh-fb{background:#1877F2}.sh-x{background:#111}
+.side-col h3{font-size:1.2rem;margin-bottom:10px}
+.mini-list{display:grid;gap:10px}
+.mini-card{display:flex;gap:10px;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-md);padding:8px;cursor:pointer;text-align:start;color:var(--ink);width:100%;align-items:center}
+.mini-card:hover{border-color:var(--sun)}
+.mini-card .thumb{width:74px;height:56px;border-radius:10px;flex:none;display:grid;place-items:center;overflow:hidden}
+.mini-card .thumb svg{width:80%;height:80%}
+.mini-card b{font-size:.95rem;display:block;line-height:1.35}
+.mini-card small{color:var(--ink2);font-weight:700}
+/* ===== Lists ===== */
+.list-card{background:var(--surface);border:2px solid var(--line);border-radius:var(--r-lg);padding:16px;box-shadow:var(--shadow);margin-bottom:16px}
+.list-card header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.list-card h3{font-size:1.2rem}
+.list-items{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.list-item{display:inline-flex;align-items:center;gap:8px;background:var(--surface2);border:2px solid var(--line);border-radius:999px;padding:4px 6px 4px 14px;font-weight:800;font-size:.9rem}
+[dir="rtl"] .list-item{padding:4px 14px 4px 6px}
+.list-item button{width:34px;height:34px;min-height:34px;border-radius:50%;border:0;background:#F6D9D4;color:#B3261E;cursor:pointer;font-weight:900}
+/* ===== Admin table ===== */
+.admin-row{display:flex;gap:10px;align-items:center;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-md);padding:10px 12px;margin-bottom:10px;flex-wrap:wrap}
+.admin-row .thumb{width:60px;height:46px;border-radius:8px;display:grid;place-items:center;flex:none;overflow:hidden}
+.admin-row .thumb svg{width:80%;height:80%}
+.admin-row .info{flex:1;min-width:160px}
+.admin-row .info b{display:block}
+.admin-row .info small{color:var(--ink2);font-weight:700}
+.panel{background:var(--surface);border:2px solid var(--line);border-radius:var(--r-lg);padding:18px;box-shadow:var(--shadow);margin:18px 0}
+.panel h3{font-size:1.25rem;margin-bottom:6px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.form-grid .full{grid-column:1/-1}
+/* ===== Article pages ===== */
+.article{background:var(--surface);border:2px solid var(--line);border-radius:var(--r-lg);padding:24px;box-shadow:var(--shadow);margin-top:18px}
+.article h2{font-size:1.5rem;margin:20px 0 8px;color:var(--coral)}
+.article h2:first-child{margin-top:0}
+.article p{margin:0 0 12px}
+.benefit{display:flex;gap:14px;background:var(--surface2);border-radius:var(--r-md);padding:14px;margin-bottom:12px;align-items:flex-start}
+.benefit .ic{width:50px;height:50px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:1.5rem}
+.benefit b{display:block;font-size:1.05rem}
+/* ===== Modal / toast ===== */
+.modal-back{position:fixed;inset:0;background:rgba(15,8,2,.55);display:none;place-items:center;z-index:100;padding:16px}
+.modal-back.open{display:grid}
+.modal{background:var(--surface);border-radius:var(--r-lg);max-width:520px;width:100%;padding:22px;box-shadow:var(--shadow-lg);max-height:88vh;overflow:auto}
+.modal h3{font-size:1.3rem;margin-bottom:8px}
+#toast{position:fixed;bottom:18px;inset-inline-start:50%;transform:translateX(50%) translateY(80px);background:#2B2118;color:#FFF3E2;padding:12px 22px;border-radius:999px;font-weight:800;z-index:200;transition:transform .3s;box-shadow:var(--shadow-lg);max-width:92vw;text-align:center}
+[dir="rtl"] #toast{transform:translateX(50%) translateY(80px)}
+#toast.show{transform:translateX(50%) translateY(0)}
+[dir="ltr"] #toast{transform:translateX(-50%) translateY(80px)}
+footer.site{background:var(--surface);border-top:3px solid var(--sun);margin-top:10px;padding:26px 0 34px;text-align:center}
+footer.site .fname{font-family:'Baloo Bhaijaan 2';font-size:1.2rem;font-weight:800}
+footer.site p{margin:4px 0;color:var(--ink2);font-weight:600;font-size:.92rem}
+.hidden{display:none!important}
+.mt{margin-top:14px}.mb{margin-bottom:14px}
+.flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#" data-nav="home" aria-label="مكتبة قصص الأطفال">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5c-1.8-1.5-4-2-7-2v14c3 0 5.2.5 7 2 1.8-1.5 4-2 7-2V3c-3 0-5.2.5-7 2Z" fill="#FFD166"/><path d="M12 5v14" stroke="#fff" stroke-width="1.6"/></svg></span>
+      <span><b>مكتبة قصص الأطفال</b><small>الأستاذ غلوج يوسف</small></span>
+    </a>
+    <nav class="mainnav" aria-label="التنقل الرئيسي">
+      <button data-nav="home">الرئيسية</button>
+      <button data-nav="catalog">كل القصص</button>
+      <button data-nav="lists">مفضلتي وقوائمي</button>
+      <button data-nav="admin">إدارة القصص</button>
+      <button data-nav="why">لماذا نقرأ القصص؟</button>
+      <button data-nav="about">عن المكتبة</button>
+    </nav>
+    <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع النهاري والليلي" title="الوضع النهاري / الليلي">🌙</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ================= HOME ================= -->
+  <section class="view" id="view-home">
+    <div class="banner">
+      <span class="kicker">أهلاً بكم في مكتبتنا</span>
+      <h1>كان يا ما كان.. أجمل القصص من كلّ مكان</h1>
+      <p>حكايات مرئية قصيرة مختارة بعناية لتلاميذ الابتدائي: متعة في المشاهدة، وقيم تربوية تبقى في القلب، وقصص وأغانٍ تنمّي الخيال واللغة وحبّ القراءة.</p>
+      <div class="cta-row">
+        <button class="btn btn-white" data-nav="catalog">تصفّح كل القصص</button>
+        <button class="btn btn-ghost" data-nav="why">رسالة إلى الأولياء</button>
+      </div>
+      <div class="banner-stats" id="bannerStats"></div>
+    </div>
+    <div id="homeRows"></div>
+  </section>
+
+  <!-- ================= CATALOG ================= -->
+  <section class="view" id="view-catalog">
+    <h2 class="page-title">كل القصص</h2>
+    <p class="page-sub">ابحث، رتّب، وصفِّ حسب المدة والسنة الدراسية والقيمة التربوية.</p>
+    <div class="toolbar" role="search">
+      <div class="trow">
+        <div class="field searchbox">
+          <label for="q">بحث</label>
+          <input id="q" type="search" placeholder="اكتب كلمة البحث هنا...">
+        </div>
+        <div class="field">
+          <label for="qField">مجال البحث</label>
+          <select id="qField">
+            <option value="title">عنوان القصة</option>
+            <option value="author">اسم الكاتب</option>
+            <option value="publisher">دار النشر</option>
+            <option value="illustrator">اسم الرسام</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sortBy">الترتيب</label>
+          <select id="sortBy">
+            <option value="new">تاريخ النشر: الأحدث أولاً</option>
+            <option value="old">تاريخ النشر: الأقدم أولاً</option>
+          </select>
+        </div>
+      </div>
+      <div class="trow">
+        <div class="field">
+          <label for="fDur">المدة</label>
+          <select id="fDur">
+            <option value="all">كل المدد</option>
+            <option value="short">أقل من 4 دقائق</option>
+            <option value="long">4 دقائق فأكثر</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fGrade">السنة الدراسية</label>
+          <select id="fGrade">
+            <option value="all">كل السنوات</option>
+            <option value="1">الأولى ابتدائي</option>
+            <option value="2">الثانية ابتدائي</option>
+            <option value="3">الثالثة ابتدائي</option>
+            <option value="4">الرابعة ابتدائي</option>
+            <option value="5">الخامسة ابتدائي</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fValue">القيمة التربوية</label>
+          <select id="fValue">
+            <option value="all">كل القيم</option>
+            <option>الصدق</option><option>التعاون</option><option>النظافة</option>
+            <option>الاحترام</option><option>الشجاعة</option><option>حب الوطن</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fType">النوع</label>
+          <select id="fType">
+            <option value="all">قصص وأغانٍ</option>
+            <option value="story">قصص فقط</option>
+            <option value="song">أغانٍ فقط</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex">
+        <span id="resultCount" style="font-weight:800;color:var(--ink2)"></span>
+        <button class="btn btn-outline btn-sm" id="resetFilters">إعادة تعيين الفلاتر</button>
+      </div>
+    </div>
+    <div class="grid" id="catalogGrid"></div>
+    <div class="empty hidden" id="catalogEmpty">لا توجد قصص مطابقة لبحثك. جرّب كلمة أخرى أو أعد تعيين الفلاتر.</div>
+  </section>
+
+  <!-- ================= STORY ================= -->
+  <section class="view" id="view-story">
+    <button class="btn btn-outline btn-sm mt" id="backBtn">→ رجوع</button>
+    <div class="story-layout">
+      <div>
+        <div class="player" id="playerBox"></div>
+        <div class="meta-card" id="storyMeta"></div>
+      </div>
+      <aside class="side-col">
+        <h3>التالي</h3>
+        <div class="mini-list" id="nextBox"></div>
+        <h3 style="margin-top:22px">شاهد أيضاً</h3>
+        <div class="mini-list" id="alsoBox"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= LISTS ================= -->
+  <section class="view" id="view-lists">
+    <h2 class="page-title">مفضلتي وقوائمي</h2>
+    <p class="page-sub">قصصك المفضلة، وقوائم خاصة تنشئها لكل تلميذ أو لكل قسم — كلها محفوظة على هذا الجهاز دون أي حساب.</p>
+    <div class="panel">
+      <h3>إنشاء قائمة جديدة</h3>
+      <div class="flex">
+        <div class="field" style="flex:1;min-width:220px">
+          <label for="newListName">اسم القائمة (مثال: قسم السنة الثالثة «أ»، أو اسم التلميذ)</label>
+          <input id="newListName" type="text" placeholder="اكتب اسم القائمة...">
+        </div>
+        <button class="btn btn-teal" id="createListBtn">+ إنشاء القائمة</button>
+      </div>
+    </div>
+    <h3 style="font-size:1.3rem;margin:20px 0 10px">❤ قصصي المفضلة</h3>
+    <div class="grid" id="favGrid"></div>
+    <div class="empty hidden" id="favEmpty">لا توجد قصص مفضلة بعد. اضغط قلب أي قصة لتظهر هنا.</div>
+    <h3 style="font-size:1.3rem;margin:24px 0 10px">قوائمي الخاصة</h3>
+    <div id="listsBox"></div>
+    <div class="empty hidden" id="listsEmpty">لا توجد قوائم بعد. أنشئ أول قائمة من الأعلى.</div>
+  </section>
+
+  <!-- ================= ADMIN ================= -->
+  <section class="view" id="view-admin">
+    <h2 class="page-title">إدارة القصص</h2>
+    <p class="page-sub">أضف قصة جديدة، عدّلها أو احذفها، واستورد وصدّر مكتبتك. يُحفظ كل تغيير تلقائياً على هذا الجهاز.</p>
+
+    <div class="panel">
+      <h3 id="formTitle">إضافة قصة جديدة</h3>
+      <form id="storyForm">
+        <input type="hidden" id="sId">
+        <div class="form-grid">
+          <div class="field"><label for="sTitle">عنوان القصة *</label><input id="sTitle" required placeholder="عنوان القصة"></div>
+          <div class="field"><label for="sAuthor">الكاتب *</label><input id="sAuthor" required placeholder="اسم الكاتب"></div>
+          <div class="field"><label for="sIllustrator">الرسام</label><input id="sIllustrator" placeholder="اسم الرسام"></div>
+          <div class="field"><label for="sPublisher">دار النشر</label><input id="sPublisher" placeholder="اسم دار النشر"></div>
+          <div class="field"><label for="sGrade">السنة الدراسية</label>
+            <select id="sGrade"><option value="1">الأولى ابتدائي</option><option value="2">الثانية ابتدائي</option><option value="3" selected>الثالثة ابتدائي</option><option value="4">الرابعة ابتدائي</option><option value="5">الخامسة ابتدائي</option></select></div>
+          <div class="field"><label for="sValue">القيمة التربوية</label>
+            <select id="sValue"><option>الصدق</option><option>التعاون</option><option>النظافة</option><option>الاحترام</option><option>الشجاعة</option><option>حب الوطن</option></select></div>
+          <div class="field"><label for="sType">النوع</label>
+            <select id="sType"><option value="story">قصة</option><option value="song">أغنية</option></select></div>
+          <div class="field"><label for="sDuration">المدة (بالدقائق) *</label><input id="sDuration" type="number" min="1" max="120" step="0.5" required value="5"></div>
+          <div class="field"><label for="sDate">تاريخ النشر</label><input id="sDate" type="date"></div>
+          <div class="field"><label for="sViews">عدد المشاهدات</label><input id="sViews" type="number" min="0" value="0"></div>
+          <div class="field full"><label for="sDesc">وصف قصير</label><textarea id="sDesc" placeholder="وصف قصير للقصة..."></textarea></div>
+          <div class="field"><label for="sVideoUrl">رابط الفيديو (يوتيوب أو ملف mp4 مباشر)</label><input id="sVideoUrl" type="url" dir="ltr" placeholder="https://..."></div>
+          <div class="field"><label for="sVideoFile">أو ملف فيديو من الجهاز (يُشغَّل في هذه الجلسة)</label><input id="sVideoFile" type="file" accept="video/*"></div>
+          <div class="field"><label for="sCoverFile">صورة الغلاف من الجهاز</label><input id="sCoverFile" type="file" accept="image/*"></div>
+          <div class="field"><label for="sCoverStyle">أو غلاف مرسوم جاهز</label>
+            <select id="sCoverStyle">
+              <option value="lion">الأسد والغابة</option><option value="rabbit">الأرنب والجزرة</option>
+              <option value="bird">العصفور والشجرة</option><option value="fish">السمكة والبحر</option>
+              <option value="sun">الشمس والزهرة</option><option value="moon">القمر والنجوم</option>
+              <option value="flag">العلم والوطن</option><option value="book">الكتاب المفتوح</option>
+              <option value="music">النوتة الموسيقية</option><option value="bee">النحلة والعسل</option>
+            </select></div>
+        </div>
+        <div class="flex mt">
+          <button type="submit" class="btn btn-coral" id="saveStoryBtn">حفظ القصة</button>
+          <button type="button" class="btn btn-outline" id="cancelEditBtn">إلغاء / نموذج جديد</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h3>قصص المكتبة</h3>
+      <div id="adminList"></div>
+    </div>
+
+    <div class="panel">
+      <h3>الاستيراد والتصدير</h3>
+      <p style="color:var(--ink2);margin:0 0 12px">صدّر قائمة القصص بصيغة JSON أو CSV، أو استورد قائمة جاهزة. عند الاستيراد تُضاف القصص الجديدة إلى المكتبة.</p>
+      <div class="flex">
+        <button class="btn btn-teal" id="exportJsonBtn">تصدير JSON</button>
+        <button class="btn btn-teal" id="exportCsvBtn">تصدير CSV</button>
+        <label class="btn btn-outline" for="importFile" style="cursor:pointer">استيراد JSON / CSV</label>
+        <input id="importFile" type="file" accept=".json,.csv" class="hidden">
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>النسخ الاحتياطي والبيانات</h3>
+      <p style="color:var(--ink2);margin:0 0 12px">تُحفظ نسخة احتياطية تلقائياً عند كل تغيير (آخر 20 نسخة). يمكنك أيضاً تصدير نسخة كاملة (القصص + القوائم + المفضلة) واستيرادها على جهاز آخر.</p>
+      <div class="flex">
+        <button class="btn btn-teal" id="backupNowBtn">إنشاء نسخة احتياطية الآن</button>
+        <button class="btn btn-outline" id="exportFullBtn">تصدير النسخة الكاملة JSON</button>
+        <label class="btn btn-outline" for="importFullFile" style="cursor:pointer">استيراد نسخة كاملة</label>
+        <input id="importFullFile" type="file" accept=".json" class="hidden">
+        <button class="btn btn-danger" id="wipeBtn">حذف كل البيانات</button>
+      </div>
+      <div id="backupList" class="mt"></div>
+    </div>
+  </section>
+
+  <!-- ================= WHY ================= -->
+  <section class="view" id="view-why">
+    <h2 class="page-title">لماذا نقرأ القصص؟</h2>
+    <p class="page-sub">رسالة إلى الأولياء الكرام: القصة ليست تسلية فقط، بل أول مدرسة للخيال واللغة والقيم.</p>
+    <div class="article">
+      <div class="benefit"><span class="ic" style="background:var(--sun-soft)">🗣️</span><div><b>تنمّي اللغة والرصيد اللغوي</b>كل قصة يسمعها الطفل تضيف إلى قاموسه كلمات وتراكيب جديدة، وتقوّي فهمه عند القراءة لاحقاً في المدرسة، خاصة في السنوات الأولى.</div></div>
+      <div class="benefit"><span class="ic" style="background:var(--teal-soft)">🌈</span><div><b>تطلق الخيال والإبداع</b>عوالم الحكاية الواسعة تدرب عقل الطفل على التخيّل والتصوّر، وهو أساس التفكير الإبداعي وحلّ المشكلات في كل المواد.</div></div>
+      <div class="benefit"><span class="ic" style="background:var(--pink-soft)">💛</span><div><b>تغرس القيم دون تلقين</b>الطفل يتعلّم الصدق والتعاون والاحترام عندما يعيشها مع أبطال يحبّهم، فيتشرّب القيمة وهو مستمتع، لا وهو يُوعظ.</div></div>
+      <div class="benefit"><span class="ic" style="background:var(--sky-soft)">🧠</span><div><b>تقوّي التركيز والذاكرة</b>متابعة أحداث القصة من بدايتها إلى نهايتها تدرّب الانتباه والتسلسل المنطقي، وتنعكس إيجاباً على التحصيل الدراسي.</div></div>
+      <div class="benefit"><span class="ic" style="background:var(--green-soft)">👨‍👩‍👧</span><div><b>لحظات دافئة تجمع الأسرة</b>مشاهدة قصة قصيرة معاً ثم الحديث عنها سؤالاً واحداً («ما الذي أعجبك؟ ماذا تعلّمت؟») تصنع حواراً أُسرياً غنياً وتقرّب الطفل من الكتاب.</div></div>
+      <h2>نصائح عملية للولي</h2>
+      <p>• خصّصوا وقتاً ثابتاً قصيراً كل يوم، ولو عشر دقائق قبل النوم، فالانتظام أهم من الطول.</p>
+      <p>• اختاروا القصة حسب سنة طفلكم الدراسية وقيمتها التربوية من صفحة «كل القصص».</p>
+      <p>• بعد المشاهدة، اسألوا طفلكم أن يعيد حكاية القصة بكلماته؛ فإعادة السرد أقوى تمرين لغوي.</p>
+      <p>• كوّنوا قائمة خاصة باسم طفلكم في صفحة «مفضلتي وقوائمي» واجمعوا فيها قصصه المفضلة.</p>
+      <p>• تذكّروا: القدوة أولاً — طفل يرى أبويه يقرآن، يقرأ.</p>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="view" id="view-about">
+    <h2 class="page-title">عن المكتبة</h2>
+    <div class="article">
+      <h2>مكتبة قصص الأطفال</h2>
+      <p>مكتبة مرئية عربية موجّهة لتلاميذ التعليم الابتدائي، تجمع قصصاً وأغانيَ قصيرة مختارة بعناية، مصنّفة حسب السنة الدراسية والقيمة التربوية، لتكون رفيقاً للتلميذ في البيت وللأستاذ في القسم.</p>
+      <h2>إشراف</h2>
+      <p><b>الأستاذ غلوج يوسف</b> — ناظر التعليم الابتدائي<br>مدرسة 08 ماي 45 أولاد رشاش — ولاية خنشلة</p>
+      <h2>اتصل بنا</h2>
+      <p>يسعدنا استقبال اقتراحاتكم وقصصكم المناسبة لأبنائنا التلاميذ عبر إدارة المدرسة، أو بزيارتنا في مقرّ المدرسة: مدرسة 08 ماي 45، أولاد رشاش، ولاية خنشلة.</p>
+      <p>لإضافة قصة جديدة إلى المكتبة، استعملوا صفحة «إدارة القصص» في هذا التطبيق مباشرة.</p>
+      <h2>تنبيه حول القصص المعروضة</h2>
+      <p>القصص المدرجة عند أول تشغيل هي <b>قصص مثال</b> قصيرة مكتوبة بأسلوب أصلي لأغراض التجربة والعرض، وبعضها مستوحى من حكايات معروفة دون نسخ نصوصها. يمكن حذفها أو تعديلها واستبدالها بقصصكم من صفحة الإدارة.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fname">مكتبة قصص الأطفال</div>
+    <p>إعداد وإشراف: الأستاذ غلوج يوسف — ناظر التعليم الابتدائي</p>
+    <p>مدرسة 08 ماي 45 أولاد رشاش — ولاية خنشلة</p>
+    <p>جميع الحقوق محفوظة © 2026</p>
+  </div>
+</footer>
+
+<!-- Add-to-list modal -->
+<div class="modal-back" id="listModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="listModalTitle">
+    <h3 id="listModalTitle">إضافة إلى قائمة</h3>
+    <p style="color:var(--ink2);margin:0 0 12px" id="listModalStory"></p>
+    <div id="listModalOptions" class="mini-list"></div>
+    <div class="flex mt">
+      <input id="quickListName" type="text" placeholder="أو أنشئ قائمة جديدة باسم..." style="flex:1;min-width:180px;border:2px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--surface);color:var(--ink)">
+      <button class="btn btn-teal btn-sm" id="quickCreateList">إنشاء وإضافة</button>
+    </div>
+    <button class="btn btn-outline mt" id="closeListModal">إغلاق</button>
+  </div>
+</div>
+
+<!-- Confirm modal -->
+<div class="modal-back" id="confirmModal">
+  <div class="modal" role="dialog" aria-modal="true">
+    <h3 id="confirmTitle">تأكيد</h3>
+    <p id="confirmText" style="color:var(--ink2)"></p>
+    <div class="flex mt">
+      <button class="btn btn-danger" id="confirmYes">نعم، متابعة</button>
+      <button class="btn btn-outline" id="confirmNo">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ================= Cover art (original inline SVG illustrations) ================= */
+var COVERS = {
+  lion:{bg:"#FDE8C8",c1:"#F5A800",c2:"#E8501E",svg:'<circle cx="60" cy="58" r="30" fill="#F5A800"/><circle cx="38" cy="36" r="9" fill="#E8501E"/><circle cx="82" cy="36" r="9" fill="#E8501E"/><circle cx="38" cy="80" r="9" fill="#E8501E"/><circle cx="82" cy="80" r="9" fill="#E8501E"/><circle cx="60" cy="58" r="20" fill="#FFD166"/><circle cx="53" cy="54" r="3" fill="#2B2118"/><circle cx="67" cy="54" r="3" fill="#2B2118"/><ellipse cx="60" cy="63" rx="5" ry="3.6" fill="#E8501E"/><path d="M55 70q5 4 10 0" stroke="#2B2118" stroke-width="2" fill="none" stroke-linecap="round"/>'},
+  rabbit:{bg:"#D9F2EE",c1:"#0E7C74",c2:"#E8501E",svg:'<ellipse cx="50" cy="26" rx="7" ry="16" fill="#fff" stroke="#BFDCD8" stroke-width="2"/><ellipse cx="70" cy="26" rx="7" ry="16" fill="#fff" stroke="#BFDCD8" stroke-width="2"/><circle cx="60" cy="62" r="24" fill="#fff" stroke="#BFDCD8" stroke-width="2"/><circle cx="52" cy="58" r="3" fill="#2B2118"/><circle cx="68" cy="58" r="3" fill="#2B2118"/><ellipse cx="60" cy="66" rx="4" ry="3" fill="#D6336C"/><path d="M88 84l14-16M95 66l4 10M102 68l-6 8" stroke="#3E8914" stroke-width="3" stroke-linecap="round"/><path d="M96 88c6-2 10-8 10-14-6 0-12 4-14 10z" fill="#F5A800"/>'},
+  bird:{bg:"#DCEEFF",c1:"#1D6FB8",c2:"#F5A800",svg:'<path d="M14 96q30-6 44-30l6-14" stroke="#8A5A2B" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="72" cy="48" rx="18" ry="14" fill="#1D6FB8"/><circle cx="88" cy="40" r="9" fill="#5FA8E8"/><path d="M96 40l10 3-10 4z" fill="#F5A800"/><circle cx="90" cy="38" r="2" fill="#fff"/><path d="M60 44q-12-8-20 0 10 4 20 0" fill="#F5A800"/><path d="M70 60v8M80 60v8" stroke="#E8501E" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="26" r="4" fill="#3E8914"/><circle cx="48" cy="18" r="5" fill="#3E8914"/><circle cx="24" cy="40" r="4" fill="#3E8914"/>'},
+  fish:{bg:"#D6F0FA",c1:"#1D6FB8",c2:"#E8501E",svg:'<path d="M18 62q22-20 44-6 14 9 8 16-6 8-24 4Q26 72 18 62z" fill="#F5A800"/><path d="M70 58l18-10v26l-18-9z" fill="#E8501E"/><circle cx="34" cy="60" r="3.4" fill="#2B2118"/><path d="M14 30q8-6 16 0M44 22q8-6 16 0M78 32q8-6 16 0" stroke="#1D6FB8" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="92" cy="84" r="4" fill="#5FA8E8"/><circle cx="82" cy="92" r="3" fill="#5FA8E8"/><circle cx="100" cy="94" r="2.4" fill="#5FA8E8"/>'},
+  sun:{bg:"#FFF3D6",c1:"#F5A800",c2:"#3E8914",svg:'<g stroke="#F5A800" stroke-width="5" stroke-linecap="round"><path d="M60 8v10M60 66v10M26 32h10M84 32h10M36 12l7 7M84 12l-7 7"/></g><circle cx="60" cy="42" r="17" fill="#FFC53D"/><circle cx="54" cy="40" r="2.4" fill="#2B2118"/><circle cx="66" cy="40" r="2.4" fill="#2B2118"/><path d="M54 48q6 5 12 0" stroke="#2B2118" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M60 98V78" stroke="#3E8914" stroke-width="4" stroke-linecap="round"/><path d="M60 86q-12 0-16-10 12 0 16 10zM60 82q12 0 16-10-12 0-16 10z" fill="#3E8914"/><circle cx="30" cy="90" r="6" fill="#D6336C"/><circle cx="92" cy="92" r="5" fill="#E8501E"/>'},
+  moon:{bg:"#2B3A67",c1:"#FFD166",c2:"#fff",svg:'<path d="M74 16a34 34 0 1 0 16 56A38 38 0 0 1 74 16z" fill="#FFD166"/><circle cx="34" cy="26" r="2.6" fill="#fff"/><circle cx="52" cy="14" r="2" fill="#fff"/><circle cx="22" cy="52" r="2" fill="#fff"/><circle cx="44" cy="66" r="2.4" fill="#fff"/><circle cx="98" cy="88" r="2" fill="#fff"/><path d="M28 84l4 8 8 1-6 6 2 8-8-4-8 4 2-8-6-6 8-1z" fill="#F5A800"/>'},
+  flag:{bg:"#E4F3D3",c1:"#3E8914",c2:"#D21034",svg:'<rect x="34" y="14" width="5" height="76" rx="2" fill="#8A5A2B"/><path d="M39 16h52v20H39z" fill="#006233"/><path d="M39 36h52v20H39z" fill="#fff"/><path d="M58 30a9 9 0 1 0 5 16 11 11 0 0 1-5-16z" fill="#D21034"/><path d="M64 33l1.6 3.4 3.7.4-2.8 2.5.8 3.6-3.3-1.9-3.2 1.9.8-3.6-2.8-2.5 3.7-.4z" fill="#D21034"/><path d="M14 96h92" stroke="#3E8914" stroke-width="4" stroke-linecap="round"/>'},
+  book:{bg:"#FCE0EC",c1:"#D6336C",c2:"#1D6FB8",svg:'<path d="M60 30C50 20 36 17 22 18v58c14-1 28 2 38 11 10-9 24-12 38-11V18c-14-1-28 2-38 12z" fill="#fff" stroke="#D6336C" stroke-width="3"/><path d="M60 30v57" stroke="#D6336C" stroke-width="3"/><path d="M30 30h20M30 42h20M30 54h20M70 30h20M70 42h20M70 54h20" stroke="#BFD3E8" stroke-width="4" stroke-linecap="round"/><path d="M98 12l2.4 5 5.4.6-4 3.7 1.1 5.3L98 24l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z" fill="#F5A800"/>'},
+  music:{bg:"#EFE6FA",c1:"#7B4FA6",c2:"#F5A800",svg:'<path d="M46 78V34l38-8v44" stroke="#7B4FA6" stroke-width="5" fill="none"/><ellipse cx="38" cy="80" rx="9" ry="7" fill="#E8501E"/><ellipse cx="76" cy="72" rx="9" ry="7" fill="#0E7C74"/><path d="M46 34l38-8" stroke="#F5A800" stroke-width="7"/><circle cx="24" cy="26" r="3" fill="#F5A800"/><circle cx="98" cy="20" r="3.4" fill="#D6336C"/><path d="M16 52q6-5 12 0" stroke="#1D6FB8" stroke-width="3" fill="none" stroke-linecap="round"/>'},
+  bee:{bg:"#FFF6D8",c1:"#F5A800",c2:"#2B2118",svg:'<ellipse cx="58" cy="58" rx="24" ry="19" fill="#FFC53D"/><path d="M48 42q-3 16 0 32M62 40q-3 18 0 36M74 46q-2 12 0 24" stroke="#2B2118" stroke-width="5" fill="none"/><circle cx="36" cy="52" r="8" fill="#2B2118"/><path d="M52 40q-4-14 8-18 2 12-8 18zM66 42q6-12 18-10-4 11-18 10z" fill="#BFE3F2"/><path d="M80 60l12 3-12 4z" fill="#2B2118"/><circle cx="33" cy="50" r="2" fill="#fff"/>'}
+};
+function coverHTML(story, cls){
+  if(story.coverImg && /^(data:image\/|blob:)/.test(story.coverImg)){ return '<img src="'+esc(story.coverImg)+'" alt="غلاف قصة '+esc(story.title)+'" style="width:100%;height:100%;object-fit:cover">'; }
+  var c = COVERS[story.coverStyle] || COVERS.book;
+  return '<span style="position:absolute;inset:0;background:'+c.bg+'"></span><svg class="art" viewBox="0 0 120 110" aria-hidden="true" style="position:relative">'+c.svg+'</svg>';
+}
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m];}); }
+
+/* ================= Sample data (clearly examples, original texts) ================= */
+function seedStories(){
+  return [
+   {id:"ex1",title:"الملك العادل وحيوانات الغابة",author:"حكاية مثال من إعداد المكتبة",illustrator:"رسوم توضيحية أصلية",publisher:"مكتبة المدرسة (مثال)",grade:3,value:"الصدق",type:"story",duration:6,views:342,date:"2026-10-04",sample:true,coverStyle:"lion",videoUrl:"",desc:"في غابة بعيدة عاش ملك عادل يحبّ الحقيقة. في أحد الأيام اختفت جوهرة الغابة، فجمع الملك الحيوانات وسألها بلطف، فتعلّم الجميع أن الصدق يفتح القلوب، وأن التعاون يعيد الأشياء الضائعة ويجعل الغابة أقوى. قصة مثال مكتوبة بأسلوب أصلي."},
+   {id:"ex2",title:"ليلى تقول الحقيقة",author:"حكاية مثال من إعداد المكتبة",illustrator:"رسوم توضيحية أصلية",publisher:"مكتبة المدرسة (مثال)",grade:2,value:"الصدق",type:"story",duration:3,views:518,date:"2026-10-18",sample:true,coverStyle:"rabbit",videoUrl:"",desc:"كسرت ليلى مزهرية أمها دون قصد، فخافت في البداية، ثم تذكّرت أن الحقيقة أجمل من الاختباء. اعترفت بشجاعة، فاحتضنتها أمها وعلّمتها أن من يقول الصدق يُحَبّ ويُوثق به. قصة مثال مكتوبة بأسلوب أصلي."},
+   {id:"ex3",title:"سامي والجسر الصغير",author:"حكاية مثال من إعداد المكتبة",illustrator:"رسوم توضيحية أصلية",publisher:"مكتبة المدرسة (مثال)",grade:3,value:"التعاون",type:"story",duration:5,views:296,date:"2026-09-21",sample:true,coverStyle:"bird",videoUrl:"",desc:"هدم المطر الجسر الصغير فوق الجدول، فلم يستطع صغار الحيوانات العبور إلى المدرسة. جمع سامي أصدقاءه، فحمل كلٌّ منهم ما يستطيع، وبنوا معاً جسراً أجمل من الأول. قصة مثال مكتوبة بأسلوب أصلي."},
+   {id:"ex4",title:"نورا وفرشاة الأسنان",author:"حكاية مثال من إعداد المكتبة",illustrator:"رسوم توضيحية أصلية",publisher:"مكتبة المدرسة (مثال)",grade:1,value:"النظافة",type:"story",duration:2.5,views:431,date:"2026-11-02",sample:true,coverStyle:"sun",videoUrl:"",desc:"لم تكن نورا تحب فرش أسنانها، حتى حلمت بأسنان صغيرة تطلب المساعدة. من ذلك اليوم صارت الفرشاة صديقتها كل صباح ومساء، وابتسامتها أجمل. قصة مثال مكتوبة بأسلوب أصلي."},
+   {id:"ex5",title:"العصفور الشجاع",author:"حكاية مثال من إعداد المكتبة",illustrator:"رسوم توضيحية أصلية",publisher:"مكتبة المدرسة (مثال)",grade:4,value:"الشجاعة",type:"story",duration:4,views:264,date:"2026-09-07",sample:true,coverStyle:"bird",videoUrl:"",desc:"خاف العصفور الصغير من الطيران فوق النهر، لكن أخاه الأصغر احتاج مساعدته في يوم عاصف. جمع شجاعته، وطار، واكتشف أن الشجاعة ليست غياب الخوف، بل المضيّ رغم الخوف. قصة مثال مكتوبة بأسلوب أصلي."},
+   {id:"ex6",title:"تحية لعلم بلادي",author:"حكاية مثال من إعداد المكتبة",illustrator:"رسوم توضيحية أصلية",publisher:"مكتبة المدرسة (مثال)",grade:5,value:"حب الوطن",type:"story",duration:3.5,views:389,date:"2026-11-01",sample:true,coverStyle:"flag",videoUrl:"",desc:"سأل كريم جدّه: لماذا نقف باحترام عند رفع العلم؟ فحكى له الجدّ عن أرضنا وتاريخنا ومن ضحّوا من أجلها، ففهم كريم أن حب الوطن عملٌ ودراسة واحترام كل يوم. قصة مثال مكتوبة بأسلوب أصلي."},
+   {id:"ex7",title:"ياسين يحترم الكبار",author:"حكاية مثال من إعداد المكتبة",illustrator:"رسوم توضيحية أصلية",publisher:"مكتبة المدرسة (مثال)",grade:2,value:"الاحترام",type:"story",duration:3,views:187,date:"2026-08-24",sample:true,coverStyle:"book",videoUrl:"",desc:"في الحافلة رأى ياسين رجلاً مسنّاً واقفاً، فقام من مقعده مبتسماً. ابتسم الرجل ودعا له، وشعر ياسين بسعادة كبيرة علّمته أن الاحترام يجعل القلوب قريبة. قصة مثال مكتوبة بأسلوب أصلي."},
+   {id:"ex8",title:"أغنية: نغسل أيدينا",author:"أنشودة مثال من إعداد المكتبة",illustrator:"رسوم توضيحية أصلية",publisher:"مكتبة المدرسة (مثال)",grade:1,value:"النظافة",type:"song",duration:2,views:602,date:"2026-10-25",sample:true,coverStyle:"bee",videoUrl:"",desc:"أنشودة مرحة قصيرة تعلّم الأطفال غسل الأيدي بالماء والصابون قبل الأكل وبعده، بإيقاع سهل الحفظ. أنشودة مثال مكتوبة بأسلوب أصلي."},
+   {id:"ex9",title:"أغنية: هيا نتعاون",author:"أنشودة مثال من إعداد المكتبة",illustrator:"رسوم توضيحية أصلية",publisher:"مكتبة المدرسة (مثال)",grade:2,value:"التعاون",type:"song",duration:2.5,views:455,date:"2026-11-10",sample:true,coverStyle:"music",videoUrl:"",desc:"أنشودة جماعية عن متعة العمل معاً: يداً بيد نبني ونزرع ونلعب. أنشودة مثال مكتوبة بأسلوب أصلي."},
+   {id:"ex10",title:"سمكة النهر الفضولية",author:"حكاية مثال من إعداد المكتبة",illustrator:"رسوم توضيحية أصلية",publisher:"مكتبة المدرسة (مثال)",grade:4,value:"الشجاعة",type:"story",duration:7,views:158,date:"2026-08-10",sample:true,coverStyle:"fish",videoUrl:"",desc:"أرادت السمكة الصغيرة اكتشاف ما وراء الصخور الكبيرة، فسألت الكبار أولاً وسبحت بحذر مع أصدقائها، ورجعت تحكي عن عالم جميل رأته بعينيها. قصة مثال مكتوبة بأسلوب أصلي."}
+  ];
+}
+</script>
+<script>
+"use strict";
+/* ================= State & persistence (local, no account) ================= */
+var LS_KEY="maktaba-ghloudj-v1", LS_BACKUPS="maktaba-ghloudj-backups";
+var state={stories:[],favs:[],lists:[],theme:"light"};
+var sessionVideoURLs={}; /* object URLs for uploaded video files, this session only */
+var currentStoryId=null, lastView="home", pendingListStory=null, confirmCb=null;
+
+function save(silent){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify({stories:state.stories,favs:state.favs,lists:state.lists,theme:state.theme})); }catch(e){}
+  if(!silent) pushBackup();
+}
+function load(){
+  try{
+    var raw=localStorage.getItem(LS_KEY);
+    if(raw){ var d=JSON.parse(raw); state.stories=d.stories||[]; state.favs=d.favs||[]; state.lists=d.lists||[]; state.theme=d.theme||"light"; return; }
+  }catch(e){}
+  state.stories=seedStories(); state.favs=[]; state.lists=[]; state.theme="light"; save(true); pushBackup();
+}
+function getBackups(){ try{ return JSON.parse(localStorage.getItem(LS_BACKUPS)||"[]"); }catch(e){ return []; } }
+function pushBackup(){
+  try{
+    var b=getBackups();
+    b.unshift({ts:Date.now(), data:{stories:state.stories,favs:state.favs,lists:state.lists}});
+    b=b.slice(0,20);
+    localStorage.setItem(LS_BACKUPS, JSON.stringify(b));
+    renderBackups();
+  }catch(e){}
+}
+function applyTheme(){ document.documentElement.setAttribute("data-theme", state.theme); document.getElementById("themeBtn").textContent = state.theme==="dark" ? "☀️" : "🌙"; }
+function toast(msg){ var t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("show");},2600); }
+function uid(){ return "s"+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function byId(id){ for(var i=0;i<state.stories.length;i++) if(state.stories[i].id===id) return state.stories[i]; return null; }
+function gradeLabel(g){ return ["","الأولى","الثانية","الثالثة","الرابعة","الخامسة"][+g]+" ابتدائي"; }
+function durLabel(d){ return (+d)+" د"; }
+function isFav(id){ return state.favs.indexOf(id)>=0; }
+
+/* ================= Navigation ================= */
+function show(view){
+  lastView = view==="story" ? lastView : view;
+  var views=["home","catalog","story","lists","admin","why","about"];
+  views.forEach(function(v){ document.getElementById("view-"+v).classList.toggle("active", v===view); });
+  document.querySelectorAll("nav.mainnav button").forEach(function(b){ if(b.dataset.nav===view) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
+  window.scrollTo({top:0});
+  if(view==="home") renderHome();
+  if(view==="catalog") renderCatalog();
+  if(view==="lists") renderLists();
+  if(view==="admin"){ renderAdmin(); renderBackups(); }
+}
+document.addEventListener("click",function(e){
+  var n=e.target.closest("[data-nav]"); if(n){ e.preventDefault(); show(n.dataset.nav); }
+});
+document.getElementById("themeBtn").addEventListener("click",function(){ state.theme = state.theme==="dark"?"light":"dark"; applyTheme(); save(true); });
+
+/* ================= Cards ================= */
+function cardHTML(s){
+  return '<div class="card" data-open="'+s.id+'" role="button" tabindex="0" aria-label="فتح قصة '+esc(s.title)+'">'
+   +'<div class="cover">'+coverHTML(s)+(s.sample?'<span class="sample-tag">قصة مثال</span>':"")
+   +'<span class="dur">⏱ '+durLabel(s.duration)+'</span>'
+   +'<button class="fav-dot" data-fav="'+s.id+'" aria-label="المفضلة">'+(isFav(s.id)?"❤️":"🤍")+'</button></div>'
+   +'<div class="card-body"><h3>'+esc(s.title)+'</h3><div class="pub">'+esc(s.publisher||"")+'</div>'
+   +'<div class="chips"><span class="chip">'+gradeLabel(s.grade)+'</span><span class="chip sun">'+esc(s.value)+'</span>'+(s.type==="song"?'<span class="chip pink">أغنية</span>':"")+'</div>'
+   +'</div></div>';
+}
+function bindCards(scope){
+  scope.querySelectorAll("[data-open]").forEach(function(el){
+    el.addEventListener("click",function(e){ if(e.target.closest("[data-fav]"))return; openStory(el.dataset.open); });
+    el.addEventListener("keydown",function(e){ if(e.key==="Enter") openStory(el.dataset.open); });
+  });
+  scope.querySelectorAll("[data-fav]").forEach(function(b){
+    b.addEventListener("click",function(e){ e.stopPropagation(); toggleFav(b.dataset.fav); });
+  });
+}
+function toggleFav(id){
+  var i=state.favs.indexOf(id);
+  if(i>=0){ state.favs.splice(i,1); toast("أُزيلت من المفضلة"); } else { state.favs.push(id); toast("أُضيفت إلى المفضلة ❤"); }
+  save(); refreshCurrent();
+}
+function refreshCurrent(){
+  var active=document.querySelector(".view.active");
+  if(!active) return;
+  var v=active.id.replace("view-","");
+  if(v==="story"&&currentStoryId) renderStory(currentStoryId,true);
+  else show(v==="story"?"catalog":v);
+}
+
+/* ================= Home ================= */
+function renderHome(){
+  var st=state.stories;
+  document.getElementById("bannerStats").innerHTML =
+    '<span>📚 '+st.length+' قصة وأغنية</span><span>🎬 '+(st.filter(function(s){return s.type==="story";}).length)+' قصة</span><span>🎵 '+(st.filter(function(s){return s.type==="song";}).length)+' أغنية</span><span>❤ '+state.favs.length+' في مفضلتك</span>';
+  var newest=st.slice().sort(function(a,b){return b.date<a.date?-1:1;}).slice(0,10);
+  var popular=st.slice().sort(function(a,b){return (b.views||0)-(a.views||0);}).slice(0,10);
+  var songs=st.filter(function(s){return s.type==="song";});
+  var rows=[
+    {title:"جديدنا",color:"var(--coral)",items:newest},
+    {title:"الأكثر مشاهدة",color:"var(--sun)",items:popular},
+    {title:"الأغاني",color:"var(--pink)",items:songs}
+  ];
+  document.getElementById("homeRows").innerHTML = rows.map(function(r,i){
+    if(!r.items.length) return "";
+    return '<div class="row-head"><span class="dot" style="background:'+r.color+'"></span><h2>'+r.title+'</h2>'
+     +'<span class="row-arrows"><button class="arrow-btn" data-scroll="row'+i+'" data-dir="1" aria-label="السابق">‹</button><button class="arrow-btn" data-scroll="row'+i+'" data-dir="-1" aria-label="التالي">›</button></span></div>'
+     +'<div class="hrow" id="row'+i+'">'+r.items.map(cardHTML).join("")+'</div>';
+  }).join("");
+  var home=document.getElementById("view-home");
+  bindCards(home);
+  home.querySelectorAll("[data-scroll]").forEach(function(b){
+    b.addEventListener("click",function(){ var el=document.getElementById(b.dataset.scroll); el.scrollBy({left:(+b.dataset.dir)*-el.clientWidth*0.8,behavior:"smooth"}); });
+  });
+}
+
+/* ================= Catalog ================= */
+function filteredStories(){
+  var q=document.getElementById("q").value.trim(), field=document.getElementById("qField").value;
+  var sort=document.getElementById("sortBy").value, dur=document.getElementById("fDur").value;
+  var grade=document.getElementById("fGrade").value, val=document.getElementById("fValue").value, type=document.getElementById("fType").value;
+  var out=state.stories.filter(function(s){
+    if(q && String(s[field]||"").indexOf(q)<0) return false;
+    if(dur==="short" && !(+s.duration<4)) return false;
+    if(dur==="long" && !(+s.duration>=4)) return false;
+    if(grade!=="all" && String(s.grade)!==grade) return false;
+    if(val!=="all" && s.value!==val) return false;
+    if(type!=="all" && s.type!==type) return false;
+    return true;
+  });
+  out.sort(function(a,b){ return sort==="new" ? (b.date<a.date?-1:1) : (a.date<b.date?-1:1); });
+  return out;
+}
+function renderCatalog(){
+  var out=filteredStories();
+  var grid=document.getElementById("catalogGrid");
+  grid.innerHTML=out.map(cardHTML).join("");
+  document.getElementById("catalogEmpty").classList.toggle("hidden", out.length>0);
+  document.getElementById("resultCount").textContent = out.length+" قصة";
+  bindCards(grid);
+}
+["q","qField","sortBy","fDur","fGrade","fValue","fType"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",renderCatalog);
+  document.getElementById(id).addEventListener("change",renderCatalog);
+});
+document.getElementById("resetFilters").addEventListener("click",function(){
+  document.getElementById("q").value=""; document.getElementById("qField").value="title"; document.getElementById("sortBy").value="new";
+  document.getElementById("fDur").value="all"; document.getElementById("fGrade").value="all"; document.getElementById("fValue").value="all"; document.getElementById("fType").value="all";
+  renderCatalog();
+});
+
+/* ================= Story page ================= */
+function ytEmbed(url){
+  var m=String(url||"").match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/);
+  return m ? "https://www.youtube.com/embed/"+m[1] : null;
+}
+function openStory(id){
+  var s=byId(id); if(!s) return;
+  s.views=(+s.views||0)+1; save(true);
+  currentStoryId=id; renderStory(id); show("story"); renderStory(id);
+}
+function renderStory(id, keepView){
+  var s=byId(id); if(!s) return;
+  currentStoryId=id;
+  var box=document.getElementById("playerBox");
+  var yt=ytEmbed(s.videoUrl), fileUrl=sessionVideoURLs[id];
+  if(fileUrl){ box.innerHTML='<video controls playsinline src="'+fileUrl+'"></video>'; }
+  else if(yt){ box.innerHTML='<iframe src="'+yt+'" title="فيديو قصة '+esc(s.title)+'" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'; }
+  else if(s.videoUrl){ box.innerHTML='<video controls playsinline src="'+esc(s.videoUrl)+'"></video>'; }
+  else { box.innerHTML='<div class="no-video"><div class="big">🎬</div><p style="font-weight:800;font-size:1.1rem;margin:6px 0">لا يوجد فيديو مرتبط بهذه القصة بعد</p><p style="margin:0">أضيفوا رابط فيديو أو ملف فيديو من صفحة «إدارة القصص» لتشغيله هنا.</p></div>'; }
+  var shareText=encodeURIComponent(s.title+" — من مكتبة قصص الأطفال");
+  var meta=document.getElementById("storyMeta");
+  meta.innerHTML='<h2 style="font-size:1.6rem">'+esc(s.title)+(s.sample?' <span class="chip sun">قصة مثال</span>':"")+'</h2>'
+   +'<div class="meta-grid">'
+   +'<div><b>التأليف</b><span>'+esc(s.author||"—")+'</span></div>'
+   +'<div><b>الرسوم</b><span>'+esc(s.illustrator||"—")+'</span></div>'
+   +'<div><b>دار النشر</b><span>'+esc(s.publisher||"—")+'</span></div>'
+   +'<div><b>السنة الدراسية</b><span>'+gradeLabel(s.grade)+'</span></div>'
+   +'<div><b>المدة</b><span>'+durLabel(s.duration)+'</span></div>'
+   +'<div><b>القيمة التربوية</b><span>'+esc(s.value)+'</span></div>'
+   +'<div><b>النوع</b><span>'+(s.type==="song"?"أغنية":"قصة")+'</span></div>'
+   +'<div><b>المشاهدات</b><span>'+(s.views||0)+'</span></div>'
+   +'</div>'
+   +(s.desc?'<p style="margin:0">'+esc(s.desc)+'</p>':"")
+   +'<div class="share-row">'
+   +'<button class="btn '+(isFav(id)?"btn-coral":"btn-outline")+'" id="storyFavBtn">'+(isFav(id)?"❤️ في مفضلتك":"🤍 أضف إلى المفضلة")+'</button>'
+   +'<button class="btn btn-teal" id="storyListBtn">+ أضف إلى قائمة</button>'
+   +'<a class="share-btn sh-wa" target="_blank" rel="noopener" href="https://wa.me/?text='+shareText+'">واتساب</a>'
+   +'<a class="share-btn sh-fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?quote='+shareText+'">فيسبوك</a>'
+   +'<a class="share-btn sh-x" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+shareText+'">إكس</a>'
+   +'</div>';
+  document.getElementById("storyFavBtn").addEventListener("click",function(){ toggleFav(id); });
+  document.getElementById("storyListBtn").addEventListener("click",function(){ openListModal(id); });
+  /* Next + also watch */
+  var ordered=state.stories.slice().sort(function(a,b){return b.date<a.date?-1:1;});
+  var idx=-1; ordered.forEach(function(x,i){ if(x.id===id) idx=i; });
+  var next=ordered[(idx+1)%ordered.length];
+  var also=state.stories.filter(function(x){ return x.id!==id && (x.value===s.value||String(x.grade)===String(s.grade)); }).slice(0,5);
+  function mini(x){ return '<button class="mini-card" data-open="'+x.id+'"><span class="thumb" style="position:relative">'+coverHTML(x)+'</span><span><b>'+esc(x.title)+'</b><small>'+esc(x.publisher||"")+' • '+durLabel(x.duration)+'</small></span></button>'; }
+  document.getElementById("nextBox").innerHTML = next? mini(next) : '<div class="empty">لا توجد قصة تالية</div>';
+  document.getElementById("alsoBox").innerHTML = also.length? also.map(mini).join("") : '<div class="empty">لا توجد قصص مشابهة بعد</div>';
+  bindCards(document.getElementById("view-story"));
+}
+document.getElementById("backBtn").addEventListener("click",function(){ show(lastView||"home"); });
+
+/* ================= Lists ================= */
+function renderLists(){
+  var fg=document.getElementById("favGrid");
+  var favStories=state.favs.map(byId).filter(Boolean);
+  fg.innerHTML=favStories.map(cardHTML).join("");
+  document.getElementById("favEmpty").classList.toggle("hidden", favStories.length>0);
+  bindCards(fg);
+  var box=document.getElementById("listsBox");
+  document.getElementById("listsEmpty").classList.toggle("hidden", state.lists.length>0);
+  box.innerHTML=state.lists.map(function(L){
+    var items=L.storyIds.map(byId).filter(Boolean);
+    return '<div class="list-card"><header><h3>📋 '+esc(L.name)+'</h3><span class="chip">'+items.length+' قصة</span>'
+     +'<span style="margin-inline-start:auto" class="flex"><button class="btn btn-outline btn-sm" data-open-list="'+L.id+'">عرض القصص</button><button class="btn btn-danger btn-sm" data-del-list="'+L.id+'">حذف القائمة</button></span></header>'
+     +(items.length? '<div class="list-items">'+items.map(function(s){ return '<span class="list-item">'+esc(s.title)+'<button data-remove-from="'+L.id+'|'+s.id+'" aria-label="حذف من القائمة">✕</button></span>'; }).join("")+'</div>' : '<p style="color:var(--ink2);margin:10px 0 0">القائمة فارغة. أضيفوا قصصاً من زر «أضف إلى قائمة» في صفحة أي قصة.</p>')
+     +'<div class="grid mt hidden" id="listgrid-'+L.id+'">'+items.map(cardHTML).join("")+'</div></div>';
+  }).join("");
+  bindCards(box);
+  box.querySelectorAll("[data-del-list]").forEach(function(b){ b.addEventListener("click",function(){
+    askConfirm("حذف القائمة","هل تريد حذف هذه القائمة نهائياً؟ (القصص نفسها لن تُحذف)",function(){
+      state.lists=state.lists.filter(function(x){return x.id!==b.dataset.delList;}); save(); renderLists(); toast("حُذفت القائمة");
+    });
+  });});
+  box.querySelectorAll("[data-open-list]").forEach(function(b){ b.addEventListener("click",function(){ document.getElementById("listgrid-"+b.dataset.openList).classList.toggle("hidden"); });});
+  box.querySelectorAll("[data-remove-from]").forEach(function(b){ b.addEventListener("click",function(){
+    var parts=b.dataset.removeFrom.split("|");
+    var L=state.lists.filter(function(x){return x.id===parts[0];})[0];
+    if(L){ L.storyIds=L.storyIds.filter(function(x){return x!==parts[1];}); save(); renderLists(); toast("حُذفت القصة من القائمة"); }
+  });});
+}
+document.getElementById("createListBtn").addEventListener("click",function(){
+  var name=document.getElementById("newListName").value.trim();
+  if(!name){ toast("اكتب اسم القائمة أولاً"); return; }
+  state.lists.push({id:uid(),name:name,storyIds:[]});
+  document.getElementById("newListName").value=""; save(); renderLists(); toast("أُنشئت القائمة بنجاح");
+});
+function openListModal(storyId){
+  pendingListStory=storyId;
+  var s=byId(storyId);
+  document.getElementById("listModalStory").textContent="القصة: "+(s?s.title:"");
+  var opt=document.getElementById("listModalOptions");
+  opt.innerHTML = state.lists.length ? state.lists.map(function(L){
+    var has=L.storyIds.indexOf(storyId)>=0;
+    return '<button class="mini-card" data-pick-list="'+L.id+'"><span><b>📋 '+esc(L.name)+'</b><small>'+(has?"موجودة في القائمة — اضغط للإزالة":"اضغط للإضافة")+'</small></span></button>';
+  }).join("") : '<p style="color:var(--ink2);margin:0">لا توجد قوائم بعد. أنشئ قائمة جديدة من الأسفل.</p>';
+  opt.querySelectorAll("[data-pick-list]").forEach(function(b){ b.addEventListener("click",function(){
+    var L=state.lists.filter(function(x){return x.id===b.dataset.pickList;})[0]; if(!L) return;
+    var i=L.storyIds.indexOf(storyId);
+    if(i>=0){ L.storyIds.splice(i,1); toast("أُزيلت من القائمة"); } else { L.storyIds.push(storyId); toast("أُضيفت إلى القائمة"); }
+    save(); openListModal(storyId);
+  });});
+  document.getElementById("listModal").classList.add("open");
+}
+document.getElementById("closeListModal").addEventListener("click",function(){ document.getElementById("listModal").classList.remove("open"); refreshCurrent(); });
+document.getElementById("quickCreateList").addEventListener("click",function(){
+  var name=document.getElementById("quickListName").value.trim();
+  if(!name){ toast("اكتب اسم القائمة"); return; }
+  var L={id:uid(),name:name,storyIds:[pendingListStory]}; state.lists.push(L);
+  document.getElementById("quickListName").value=""; save(); openListModal(pendingListStory); toast("أُنشئت القائمة وأُضيفت القصة");
+});
+
+/* ================= Confirm modal ================= */
+function askConfirm(title,text,cb){
+  document.getElementById("confirmTitle").textContent=title;
+  document.getElementById("confirmText").textContent=text;
+  confirmCb=cb; document.getElementById("confirmModal").classList.add("open");
+}
+document.getElementById("confirmNo").addEventListener("click",function(){ document.getElementById("confirmModal").classList.remove("open"); confirmCb=null; });
+document.getElementById("confirmYes").addEventListener("click",function(){ document.getElementById("confirmModal").classList.remove("open"); if(confirmCb) confirmCb(); confirmCb=null; });
+
+/* ================= Admin: story form ================= */
+var pendingCoverImg=null, pendingVideoFileFor=null;
+document.getElementById("sCoverFile").addEventListener("change",function(e){
+  var f=e.target.files[0]; if(!f) return;
+  var r=new FileReader(); r.onload=function(){ pendingCoverImg=r.result; toast("تم اختيار صورة الغلاف"); }; r.readAsDataURL(f);
+});
+document.getElementById("sVideoFile").addEventListener("change",function(e){
+  var f=e.target.files[0]; if(!f) return;
+  pendingVideoFileFor=f; toast("تم اختيار ملف الفيديو — سيُربط بالقصة عند الحفظ ويُشغَّل في هذه الجلسة");
+});
+document.getElementById("storyForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var id=document.getElementById("sId").value;
+  var data={
+    title:document.getElementById("sTitle").value.trim(),
+    author:document.getElementById("sAuthor").value.trim(),
+    illustrator:document.getElementById("sIllustrator").value.trim(),
+    publisher:document.getElementById("sPublisher").value.trim(),
+    grade:+document.getElementById("sGrade").value,
+    value:document.getElementById("sValue").value,
+    type:document.getElementById("sType").value,
+    duration:+document.getElementById("sDuration").value||1,
+    date:document.getElementById("sDate").value||new Date().toISOString().slice(0,10),
+    views:+document.getElementById("sViews").value||0,
+    desc:document.getElementById("sDesc").value.trim(),
+    videoUrl:document.getElementById("sVideoUrl").value.trim(),
+    coverStyle:document.getElementById("sCoverStyle").value
+  };
+  if(!data.title||!data.author){ toast("العنوان والكاتب مطلوبان"); return; }
+  if(id){
+    var s=byId(id); if(s){ Object.keys(data).forEach(function(k){ s[k]=data[k]; }); if(pendingCoverImg) s.coverImg=pendingCoverImg; if(pendingVideoFileFor) sessionVideoURLs[id]=URL.createObjectURL(pendingVideoFileFor); }
+    toast("حُفظت التعديلات");
+  } else {
+    id=uid(); data.id=id; data.sample=false; if(pendingCoverImg) data.coverImg=pendingCoverImg;
+    state.stories.unshift(data);
+    if(pendingVideoFileFor) sessionVideoURLs[id]=URL.createObjectURL(pendingVideoFileFor);
+    toast("أُضيفت القصة إلى المكتبة");
+  }
+  pendingCoverImg=null; pendingVideoFileFor=null;
+  e.target.reset(); document.getElementById("sId").value=""; document.getElementById("formTitle").textContent="إضافة قصة جديدة";
+  save(); renderAdmin();
+});
+document.getElementById("cancelEditBtn").addEventListener("click",function(){
+  document.getElementById("storyForm").reset(); document.getElementById("sId").value="";
+  document.getElementById("formTitle").textContent="إضافة قصة جديدة"; pendingCoverImg=null; pendingVideoFileFor=null;
+});
+function renderAdmin(){
+  var box=document.getElementById("adminList");
+  if(!state.stories.length){ box.innerHTML='<div class="empty">المكتبة فارغة. أضيفوا أول قصة من النموذج أعلاه.</div>'; return; }
+  box.innerHTML=state.stories.map(function(s){
+    return '<div class="admin-row"><span class="thumb" style="position:relative">'+coverHTML(s)+'</span>'
+     +'<span class="info"><b>'+esc(s.title)+(s.sample?' <span class="chip sun">مثال</span>':"")+'</b><small>'+esc(s.author)+' • '+gradeLabel(s.grade)+' • '+esc(s.value)+' • '+durLabel(s.duration)+'</small></span>'
+     +'<button class="btn btn-outline btn-sm" data-view-story="'+s.id+'">عرض</button>'
+     +'<button class="btn btn-teal btn-sm" data-edit="'+s.id+'">تعديل</button>'
+     +'<button class="btn btn-danger btn-sm" data-del="'+s.id+'">حذف</button></div>';
+  }).join("");
+  box.querySelectorAll("[data-view-story]").forEach(function(b){ b.addEventListener("click",function(){ openStory(b.dataset.viewStory); }); });
+  box.querySelectorAll("[data-edit]").forEach(function(b){ b.addEventListener("click",function(){
+    var s=byId(b.dataset.edit); if(!s) return;
+    document.getElementById("sId").value=s.id;
+    document.getElementById("sTitle").value=s.title||""; document.getElementById("sAuthor").value=s.author||"";
+    document.getElementById("sIllustrator").value=s.illustrator||""; document.getElementById("sPublisher").value=s.publisher||"";
+    document.getElementById("sGrade").value=s.grade; document.getElementById("sValue").value=s.value;
+    document.getElementById("sType").value=s.type; document.getElementById("sDuration").value=s.duration;
+    document.getElementById("sDate").value=s.date||""; document.getElementById("sViews").value=s.views||0;
+    document.getElementById("sDesc").value=s.desc||""; document.getElementById("sVideoUrl").value=s.videoUrl||"";
+    document.getElementById("sCoverStyle").value=s.coverStyle||"book";
+    pendingCoverImg=s.coverImg||null;
+    document.getElementById("formTitle").textContent="تعديل: "+s.title;
+    window.scrollTo({top:0,behavior:"smooth"});
+  });});
+  box.querySelectorAll("[data-del]").forEach(function(b){ b.addEventListener("click",function(){
+    var s=byId(b.dataset.del);
+    askConfirm("حذف القصة","هل تريد حذف «"+(s?s.title:"")+"» نهائياً من المكتبة؟",function(){
+      state.stories=state.stories.filter(function(x){return x.id!==b.dataset.del;});
+      state.favs=state.favs.filter(function(x){return x!==b.dataset.del;});
+      state.lists.forEach(function(L){ L.storyIds=L.storyIds.filter(function(x){return x!==b.dataset.del;}); });
+      save(); renderAdmin(); toast("حُذفت القصة");
+    });
+  });});
+}
+
+/* ================= Import / Export ================= */
+function download(name, content, type){
+  var blob=new Blob([content],{type:type}); var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },400);
+}
+function storiesForExport(){ return state.stories.map(function(s){ var c={}; Object.keys(s).forEach(function(k){ if(k!=="coverImg") c[k]=s[k]; }); c.hasCover=!!s.coverImg; return c; }); }
+document.getElementById("exportJsonBtn").addEventListener("click",function(){ download("stories.json", JSON.stringify(storiesForExport(),null,2), "application/json"); toast("تم تصدير JSON"); });
+document.getElementById("exportCsvBtn").addEventListener("click",function(){
+  var cols=["id","title","author","illustrator","publisher","grade","value","type","duration","date","views","videoUrl","desc"];
+  function cell(v){ return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'; }
+  var csv="\ufeff"+cols.join(",")+"\n"+state.stories.map(function(s){ return cols.map(function(c){ return cell(s[c]); }).join(","); }).join("\n");
+  download("stories.csv", csv, "text/csv"); toast("تم تصدير CSV");
+});
+function parseCSV(text){
+  var rows=[],row=[],cur="",inQ=false;
+  for(var i=0;i<text.length;i++){ var ch=text[i];
+    if(inQ){ if(ch==='"'){ if(text[i+1]==='"'){cur+='"';i++;} else inQ=false; } else cur+=ch; }
+    else if(ch==='"') inQ=true;
+    else if(ch===","){ row.push(cur); cur=""; }
+    else if(ch==="\n"||ch==="\r"){ if(ch==="\r"&&text[i+1]==="\n") i++; row.push(cur); cur=""; if(row.length>1||row[0]!=="") rows.push(row); row=[]; }
+    else cur+=ch;
+  }
+  row.push(cur); if(row.length>1||row[0]!=="") rows.push(row);
+  return rows;
+}
+function importStories(list){
+  var added=0;
+  list.forEach(function(r){
+    if(!r||!r.title) return;
+    var s={ id:uid(), title:String(r.title), author:String(r.author||"غير مذكور"), illustrator:String(r.illustrator||""), publisher:String(r.publisher||""),
+      grade:[1,2,3,4,5].indexOf(+r.grade)>=0?+r.grade:3, value:r.value||"الصدق", type:r.type==="song"?"song":"story",
+      duration:+r.duration||3, date:r.date||new Date().toISOString().slice(0,10), views:+r.views||0,
+      desc:String(r.desc||""), videoUrl:String(r.videoUrl||""), coverStyle:COVERS[r.coverStyle]?r.coverStyle:"book", sample:false };
+    state.stories.push(s); added++;
+  });
+  return added;
+}
+document.getElementById("importFile").addEventListener("change",function(e){
+  var f=e.target.files[0]; if(!f) return;
+  var r=new FileReader();
+  r.onload=function(){
+    try{
+      var added=0;
+      if(/\.csv$/i.test(f.name)){
+        var rows=parseCSV(String(r.result).replace(/^\ufeff/,""));
+        var head=rows[0].map(function(h){return h.trim();});
+        var objs=rows.slice(1).map(function(row){ var o={}; head.forEach(function(h,i){ o[h]=row[i]; }); return o; });
+        added=importStories(objs);
+      } else {
+        var data=JSON.parse(r.result); added=importStories(Array.isArray(data)?data:(data.stories||[]));
+      }
+      save(); renderAdmin(); toast("تم استيراد "+added+" قصة");
+    }catch(err){ toast("تعذّر استيراد الملف — تأكد من صيغته"); }
+    e.target.value="";
+  };
+  r.readAsText(f);
+});
+
+/* ================= Backups ================= */
+function renderBackups(){
+  var box=document.getElementById("backupList"); if(!box) return;
+  var b=getBackups();
+  if(!b.length){ box.innerHTML='<p style="color:var(--ink2);margin:0">لا توجد نسخ احتياطية بعد.</p>'; return; }
+  box.innerHTML='<b>النسخ الاحتياطية ('+b.length+')</b>'+b.map(function(x,i){
+    var d=new Date(x.ts);
+    return '<div class="admin-row"><span class="info"><b>نسخة '+(i+1)+'</b><small>'+d.toLocaleDateString("ar-DZ")+' — '+d.toLocaleTimeString("ar-DZ")+' • '+(x.data.stories||[]).length+' قصة</small></span><button class="btn btn-teal btn-sm" data-restore="'+i+'">استعادة</button></div>';
+  }).join("");
+  box.querySelectorAll("[data-restore]").forEach(function(btn){ btn.addEventListener("click",function(){
+    var item=getBackups()[+btn.dataset.restore]; if(!item) return;
+    askConfirm("استعادة نسخة احتياطية","ستُستبدل البيانات الحالية بهذه النسخة. هل تريد المتابعة؟",function(){
+      state.stories=item.data.stories||[]; state.favs=item.data.favs||[]; state.lists=item.data.lists||[];
+      save(); renderAdmin(); toast("تمت الاستعادة بنجاح");
+    });
+  });});
+}
+document.getElementById("backupNowBtn").addEventListener("click",function(){ pushBackup(); toast("أُنشئت نسخة احتياطية"); });
+document.getElementById("exportFullBtn").addEventListener("click",function(){
+  download("maktaba-backup.json", JSON.stringify({stories:state.stories,favs:state.favs,lists:state.lists},null,2), "application/json"); toast("تم تصدير النسخة الكاملة");
+});
+document.getElementById("importFullFile").addEventListener("change",function(e){
+  var f=e.target.files[0]; if(!f) return;
+  var r=new FileReader();
+  r.onload=function(){
+    try{ var d=JSON.parse(r.result);
+      state.stories=(d.stories||[]).map(function(s){ if(s.coverImg && !/^data:image\//.test(s.coverImg)) delete s.coverImg; return s; });
+      state.favs=d.favs||[]; state.lists=d.lists||[];
+      save(); renderAdmin(); toast("تم استيراد النسخة الكاملة");
+    }catch(err){ toast("تعذّر استيراد الملف"); }
+    e.target.value="";
+  };
+  r.readAsText(f);
+});
+document.getElementById("wipeBtn").addEventListener("click",function(){
+  askConfirm("حذف كل البيانات","سيُحذف كل شيء: القصص والقوائم والمفضلة والنسخ الاحتياطية، وتعود المكتبة إلى قصص المثال الأولى. هل أنت متأكد؟",function(){
+    try{ localStorage.removeItem(LS_KEY); localStorage.removeItem(LS_BACKUPS); }catch(e){}
+    state.stories=seedStories(); state.favs=[]; state.lists=[]; save(true); pushBackup(); renderAdmin(); toast("تم حذف كل البيانات واستعادة قصص المثال");
+  });
+});
+
+/* ================= Init ================= */
+load(); applyTheme(); show("home");
+</script>
+</body>
+</html>
