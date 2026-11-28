@@ -621,10 +621,10 @@ function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(m){retu
 /* ================= Sample data (clearly examples, original texts) ================= */
 var SEED_VIDEOS={
   ex1:"https://www.youtube.com/watch?v=6OB20nHo_Ms",
-  ex2:"https://www.youtube.com/watch?v=A-8qFKp2YT0",
+  ex2:"https://www.youtube.com/watch?v=anVKYFjZnq4",
   ex3:"https://www.youtube.com/watch?v=IzI7n0RzXVY",
   ex4:"https://www.youtube.com/watch?v=6UbrAtXvdWo",
-  ex5:"https://www.youtube.com/shorts/HizzhiLpXVE",
+  ex5:"https://www.youtube.com/watch?v=htmpPhlSXxY",
   ex6:"https://www.youtube.com/watch?v=oAW1Tc817Ww",
   ex7:"https://www.youtube.com/watch?v=uv5OB5SXxLQ",
   ex8:"https://www.youtube.com/watch?v=4NSqI8yZRiY",
@@ -667,9 +667,18 @@ function load(){
   }catch(e){}
   state.stories=seedStories(); state.favs=[]; state.lists=[]; state.theme="light"; save(true); pushBackup();
 }
+/* One-time video replacements: only when the stored video is still the old default link */
+var VIDEO_MIGRATIONS={
+  ex2:{from:"A-8qFKp2YT0", to:"https://www.youtube.com/watch?v=anVKYFjZnq4"},
+  ex5:{from:"HizzhiLpXVE", to:"https://www.youtube.com/watch?v=htmpPhlSXxY"}
+};
 function applySeedVideos(){
   var changed=false;
-  state.stories.forEach(function(s){ if(SEED_VIDEOS[s.id] && !s.videoUrl){ s.videoUrl=SEED_VIDEOS[s.id]; changed=true; } });
+  state.stories.forEach(function(s){
+    var mig=VIDEO_MIGRATIONS[s.id];
+    if(mig && s.videoUrl && s.videoUrl.indexOf(mig.from)>=0){ s.videoUrl=mig.to; changed=true; }
+    if(SEED_VIDEOS[s.id] && !s.videoUrl){ s.videoUrl=SEED_VIDEOS[s.id]; changed=true; }
+  });
   if(changed) save(true);
 }
 function getBackups(){ try{ return JSON.parse(localStorage.getItem(LS_BACKUPS)||"[]"); }catch(e){ return []; } }
