@@ -171,7 +171,7 @@ nav.mainnav button[aria-current="page"]:hover{color:#fff}
 .modal-back.open{display:grid}
 .modal{background:var(--surface);border-radius:var(--r-lg);max-width:520px;width:100%;padding:22px;box-shadow:var(--shadow-lg);max-height:88vh;overflow:auto}
 .modal h3{font-size:1.3rem;margin-bottom:8px}
-#toast{position:fixed;bottom:18px;inset-inline-start:50%;transform:translateX(50%) translateY(80px);background:#2B2118;color:#FFF3E2;padding:12px 22px;border-radius:999px;font-weight:800;z-index:200;transition:transform .3s;box-shadow:var(--shadow-lg);max-width:92vw;text-align:center}
+#toast{position:fixed;bottom:18px;inset-inline-start:50%;transform:translateX(50%) translateY(80px);background:#2B2118;color:#FFF3E2;padding:12px 22px;border-radius:999px;font-weight:800;z-index:500;transition:transform .3s;box-shadow:var(--shadow-lg);max-width:92vw;text-align:center}
 [dir="rtl"] #toast{transform:translateX(50%) translateY(80px)}
 #toast.show{transform:translateX(50%) translateY(0)}
 [dir="ltr"] #toast{transform:translateX(-50%) translateY(80px)}
@@ -181,6 +181,35 @@ footer.site p{margin:4px 0;color:var(--ink2);font-weight:600;font-size:.92rem}
 .hidden{display:none!important}
 .mt{margin-top:14px}.mb{margin-bottom:14px}
 .flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* ===== Auth gate ===== */
+.auth-gate{position:fixed;inset:0;z-index:300;background:var(--bg);overflow-y:auto;padding:22px 14px 40px;display:grid;place-items:start center}
+.auth-card{background:var(--surface);border:2px solid var(--line);border-radius:26px;box-shadow:var(--shadow-lg);max-width:480px;width:100%;padding:26px 22px}
+.auth-brand{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.auth-brand b{font-family:'Baloo Bhaijaan 2';font-size:1.35rem;display:block;line-height:1.25}
+.auth-brand small{color:var(--ink2);font-weight:700;font-size:.8rem}
+.auth-welcome{color:var(--ink2);font-weight:600;margin:6px 0 16px}
+.auth-tabs{display:flex;background:var(--surface2);border:2px solid var(--line);border-radius:999px;padding:4px;gap:4px;margin-bottom:18px}
+.auth-tabs button{flex:1;border:0;background:transparent;border-radius:999px;font-weight:900;padding:9px;cursor:pointer;color:var(--ink2);min-height:44px;font-family:inherit;font-size:1rem}
+.auth-tabs button.on{background:var(--coral);color:#fff}
+.auth-gate .field{margin-bottom:12px}
+.pw-wrap{position:relative}
+.pw-wrap input{width:100%;padding-inline-end:52px}
+.pw-toggle{position:absolute;inset-inline-end:4px;top:50%;transform:translateY(-50%);width:42px;height:42px;min-height:42px;border:0;background:transparent;cursor:pointer;font-size:1.1rem;border-radius:50%}
+.remember{display:flex;gap:8px;align-items:center;font-weight:700;margin:2px 0 12px;cursor:pointer}
+.remember input{width:20px;height:20px;flex:none}
+.auth-err{background:#FBE3E0;color:#8F1D13;border:2px solid #F0B7B0;border-radius:var(--r-sm);padding:9px 12px;font-weight:800;margin-bottom:12px}
+[data-theme="dark"] .auth-err{background:#47201B;color:#FFB4A8;border-color:#6E322A}
+.auth-submit{width:100%;justify-content:center;margin-top:4px}
+.auth-or{display:flex;align-items:center;gap:10px;color:var(--ink2);font-weight:800;margin:16px 0 10px}
+.auth-or::before,.auth-or::after{content:"";flex:1;height:2px;background:var(--line)}
+.auth-note{background:var(--sun-soft);border-radius:var(--r-sm);padding:10px 12px;font-weight:700;font-size:.9rem;margin-top:14px}
+.auth-sign{text-align:center;color:var(--ink2);font-size:.82rem;font-weight:700;margin:14px 0 0}
+.strength{height:9px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:7px;border:1px solid var(--line)}
+.strength span{display:block;height:100%;width:0;background:#B3261E;border-radius:99px;transition:width .25s}
+.strength-label{font-weight:800;color:var(--ink2)}
+.user-box{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.user-chip{display:inline-flex;align-items:center;gap:7px;background:var(--surface2);border:2px solid var(--line);border-radius:999px;padding:5px 12px;font-weight:700;font-size:.9rem}
+.lock-badge{position:absolute;bottom:8px;inset-inline-end:8px;background:rgba(20,12,4,.85);color:#FFD166;font-size:.78rem;font-weight:900;border-radius:999px;padding:3px 11px}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -195,10 +224,11 @@ footer.site p{margin:4px 0;color:var(--ink2);font-weight:600;font-size:.92rem}
       <button data-nav="home">الرئيسية</button>
       <button data-nav="catalog">كل القصص</button>
       <button data-nav="lists">مفضلتي وقوائمي</button>
-      <button data-nav="admin">إدارة القصص</button>
+      <button data-nav="admin" id="navAdmin" class="hidden" style="display:none" hidden>إدارة القصص</button>
       <button data-nav="why">لماذا نقرأ القصص؟</button>
       <button data-nav="about">عن المكتبة</button>
     </nav>
+    <div class="user-box" id="userBox"></div>
     <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع النهاري والليلي" title="الوضع النهاري / الليلي">🌙</button>
   </div>
 </header>
@@ -312,7 +342,7 @@ footer.site p{margin:4px 0;color:var(--ink2);font-weight:600;font-size:.92rem}
   <!-- ================= LISTS ================= -->
   <section class="view" id="view-lists">
     <h2 class="page-title">مفضلتي وقوائمي</h2>
-    <p class="page-sub">قصصك المفضلة، وقوائم خاصة تنشئها لكل تلميذ أو لكل قسم — كلها محفوظة على هذا الجهاز دون أي حساب.</p>
+    <p class="page-sub">قصصك المفضلة، وقوائم خاصة تنشئها لكل تلميذ أو لكل قسم — كلها محفوظة على هذا الجهاز ومرتبطة بحسابك.</p>
     <div class="panel">
       <h3>إنشاء قائمة جديدة</h3>
       <div class="flex">
@@ -380,6 +410,12 @@ footer.site p{margin:4px 0;color:var(--ink2);font-weight:600;font-size:.92rem}
     </div>
 
     <div class="panel">
+      <h3>الأعضاء</h3>
+      <p style="color:var(--ink2);margin:0 0 12px">الحسابات المسجّلة على هذا الجهاز. يمكنك ترقية أي عضو إلى مشرف، أو حذف حسابه. لا يمكن حذف حسابك أنت من هنا.</p>
+      <div id="membersList"></div>
+    </div>
+
+    <div class="panel">
       <h3>الاستيراد والتصدير</h3>
       <p style="color:var(--ink2);margin:0 0 12px">صدّر قائمة القصص بصيغة JSON أو CSV، أو استورد قائمة جاهزة. عند الاستيراد تُضاف القصص الجديدة إلى المكتبة.</p>
       <div class="flex">
@@ -434,6 +470,8 @@ footer.site p{margin:4px 0;color:var(--ink2);font-weight:600;font-size:.92rem}
       <h2>اتصل بنا</h2>
       <p>يسعدنا استقبال اقتراحاتكم وقصصكم المناسبة لأبنائنا التلاميذ عبر إدارة المدرسة، أو بزيارتنا في مقرّ المدرسة: مدرسة 08 ماي 45، أولاد رشاش، ولاية خنشلة.</p>
       <p>لإضافة قصة جديدة إلى المكتبة، استعملوا صفحة «إدارة القصص» في هذا التطبيق مباشرة.</p>
+      <h2>مستويات الدخول</h2>
+      <p><b>الزائر</b> يطّلع على قصة واحدة مجانية هي «الملك العادل وحيوانات الغابة» ليتعرّف على المكتبة. <b>العضو</b> المسجّل بحساب مجاني يشاهد كل القصص والأغاني ويستعمل المفضلة والقوائم. <b>المشرف</b> وحده يدير القصص والأعضاء من صفحة الإدارة.</p>
       <h2>تنبيه حول القصص المعروضة</h2>
       <p>القصص المدرجة عند أول تشغيل هي <b>قصص مثال</b> قصيرة مكتوبة بأسلوب أصلي لأغراض التجربة والعرض، وبعضها مستوحى من حكايات معروفة دون نسخ نصوصها. يمكن حذفها أو تعديلها واستبدالها بقصصكم من صفحة الإدارة.</p>
     </div>
@@ -448,6 +486,87 @@ footer.site p{margin:4px 0;color:var(--ink2);font-weight:600;font-size:.92rem}
     <p>جميع الحقوق محفوظة © 2026</p>
   </div>
 </footer>
+
+<!-- ================= Auth gate ================= -->
+<div id="authGate" class="auth-gate hidden">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" width="30" height="30"><path d="M12 5c-1.8-1.5-4-2-7-2v14c3 0 5.2.5 7 2 1.8-1.5 4-2 7-2V3c-3 0-5.2.5-7 2Z" fill="#FFD166"/><path d="M12 5v14" stroke="#fff" stroke-width="1.6"/></svg></span>
+      <span><b>مكتبة قصص الأطفال</b><small>الأستاذ غلوج يوسف — مدرسة 08 ماي 45 أولاد رشاش، ولاية خنشلة</small></span>
+    </div>
+    <p class="auth-welcome">أهلاً بكم في مكتبتنا! سجّلوا الدخول أو أنشئوا حساباً مجانياً لمشاهدة كل القصص والأغاني واستعمال المفضلة والقوائم، أو تابعوا كزائر لتجربة قصة مجانية واحدة.</p>
+    <div class="auth-tabs" role="tablist" aria-label="الدخول أو إنشاء حساب">
+      <button type="button" id="tabLogin" class="on">تسجيل الدخول</button>
+      <button type="button" id="tabRegister">إنشاء حساب</button>
+    </div>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="liId">اسم المستخدم أو البريد الإلكتروني / الهاتف</label>
+        <input id="liId" type="text" autocomplete="username" placeholder="اسم المستخدم أو البريد أو الهاتف">
+      </div>
+      <div class="field">
+        <label for="liPw">كلمة المرور</label>
+        <div class="pw-wrap">
+          <input id="liPw" type="password" autocomplete="current-password" placeholder="كلمة المرور">
+          <button type="button" class="pw-toggle" data-pwtoggle="liPw" aria-label="إظهار أو إخفاء كلمة المرور">👁</button>
+        </div>
+      </div>
+      <label class="remember"><input type="checkbox" id="liRemember" checked> تذكّرني على هذا الجهاز</label>
+      <div class="auth-err hidden" id="loginErr" role="alert"></div>
+      <button type="submit" class="btn btn-coral auth-submit">دخول</button>
+    </form>
+
+    <form id="registerForm" class="hidden" novalidate>
+      <div class="field">
+        <label for="rgName">الاسم الكامل</label>
+        <input id="rgName" type="text" autocomplete="name" placeholder="مثال: محمد بن أحمد">
+      </div>
+      <div class="field">
+        <label for="rgUser">اسم المستخدم</label>
+        <input id="rgUser" type="text" autocomplete="username" placeholder="اسم فريد تستعمله عند الدخول">
+      </div>
+      <div class="field">
+        <label for="rgContact">البريد الإلكتروني أو رقم الهاتف</label>
+        <input id="rgContact" type="text" autocomplete="email" placeholder="example@mail.com أو 06xxxxxxxx">
+      </div>
+      <div class="field">
+        <label for="rgRole">أنا</label>
+        <select id="rgRole">
+          <option value="تلميذ">تلميذ</option>
+          <option value="ولي">وليّ</option>
+          <option value="أستاذ">أستاذ</option>
+          <option value="عضو" selected>عضو</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="rgPw">كلمة المرور (6 أحرف فأكثر)</label>
+        <div class="pw-wrap">
+          <input id="rgPw" type="password" autocomplete="new-password" placeholder="كلمة المرور">
+          <button type="button" class="pw-toggle" data-pwtoggle="rgPw" aria-label="إظهار أو إخفاء كلمة المرور">👁</button>
+        </div>
+        <div class="strength" aria-hidden="true"><span id="strengthBar"></span></div>
+        <small id="strengthLabel" class="strength-label"></small>
+      </div>
+      <div class="field">
+        <label for="rgPw2">تأكيد كلمة المرور</label>
+        <div class="pw-wrap">
+          <input id="rgPw2" type="password" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور">
+          <button type="button" class="pw-toggle" data-pwtoggle="rgPw2" aria-label="إظهار أو إخفاء كلمة المرور">👁</button>
+        </div>
+      </div>
+      <div class="auth-note hidden" id="firstNote" style="margin:0 0 12px">🌟 تنبيه مهم: لا توجد حسابات على هذا الجهاز بعد، لذا فإن <b>أول حساب يُنشأ هنا يصبح تلقائياً «المشرف»</b> — وهو وحده من يرى صفحة إدارة القصص والأعضاء. كل الحسابات التالية تكون حسابات أعضاء.</div>
+      <div class="auth-err hidden" id="regErr" role="alert"></div>
+      <button type="submit" class="btn btn-teal auth-submit">إنشاء الحساب والدخول</button>
+    </form>
+
+    <div class="auth-or"><span>أو</span></div>
+    <button type="button" class="btn btn-outline auth-submit" id="guestBtn">👀 دخول كزائر — قصة مجانية واحدة</button>
+    <button type="button" class="btn btn-outline auth-submit hidden" id="gateBackBtn" style="margin-top:10px">متابعة دون تغيير</button>
+    <p class="auth-note">🔐 الحسابات تُحفظ على هذا الجهاز فقط، وكلمات المرور مخزّنة مشفّرة (هاش) لا تظهر لأحد: لا يوجد خادم لهذه المكتبة، فكل جهاز يحتفظ بحساباته الخاصة ولا تنتقل الحسابات بين الأجهزة.</p>
+    <p class="auth-sign">إعداد وإشراف: الأستاذ غلوج يوسف — ناظر التعليم الابتدائي<br>مدرسة 08 ماي 45 أولاد رشاش — ولاية خنشلة © 2026</p>
+  </div>
+</div>
 
 <!-- Add-to-list modal -->
 <div class="modal-back" id="listModal">
@@ -500,8 +619,20 @@ function coverHTML(story, cls){
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m];}); }
 
 /* ================= Sample data (clearly examples, original texts) ================= */
+var SEED_VIDEOS={
+  ex1:"https://www.youtube.com/watch?v=6OB20nHo_Ms",
+  ex2:"https://www.youtube.com/watch?v=A-8qFKp2YT0",
+  ex3:"https://www.youtube.com/watch?v=IzI7n0RzXVY",
+  ex4:"https://www.youtube.com/watch?v=6UbrAtXvdWo",
+  ex5:"https://www.youtube.com/shorts/HizzhiLpXVE",
+  ex6:"https://www.youtube.com/watch?v=oAW1Tc817Ww",
+  ex7:"https://www.youtube.com/watch?v=uv5OB5SXxLQ",
+  ex8:"https://www.youtube.com/watch?v=4NSqI8yZRiY",
+  ex9:"https://www.youtube.com/shorts/t6ZYNgEdGvw",
+  ex10:"https://www.youtube.com/watch?v=_MOtm_o8WKM"
+};
 function seedStories(){
-  return [
+  var arr=[
    {id:"ex1",title:"الملك العادل وحيوانات الغابة",author:"حكاية مثال من إعداد المكتبة",illustrator:"رسوم توضيحية أصلية",publisher:"مكتبة المدرسة (مثال)",grade:3,value:"الصدق",type:"story",duration:6,views:342,date:"2026-10-04",sample:true,coverStyle:"lion",videoUrl:"",desc:"في غابة بعيدة عاش ملك عادل يحبّ الحقيقة. في أحد الأيام اختفت جوهرة الغابة، فجمع الملك الحيوانات وسألها بلطف، فتعلّم الجميع أن الصدق يفتح القلوب، وأن التعاون يعيد الأشياء الضائعة ويجعل الغابة أقوى. قصة مثال مكتوبة بأسلوب أصلي."},
    {id:"ex2",title:"ليلى تقول الحقيقة",author:"حكاية مثال من إعداد المكتبة",illustrator:"رسوم توضيحية أصلية",publisher:"مكتبة المدرسة (مثال)",grade:2,value:"الصدق",type:"story",duration:3,views:518,date:"2026-10-18",sample:true,coverStyle:"rabbit",videoUrl:"",desc:"كسرت ليلى مزهرية أمها دون قصد، فخافت في البداية، ثم تذكّرت أن الحقيقة أجمل من الاختباء. اعترفت بشجاعة، فاحتضنتها أمها وعلّمتها أن من يقول الصدق يُحَبّ ويُوثق به. قصة مثال مكتوبة بأسلوب أصلي."},
    {id:"ex3",title:"سامي والجسر الصغير",author:"حكاية مثال من إعداد المكتبة",illustrator:"رسوم توضيحية أصلية",publisher:"مكتبة المدرسة (مثال)",grade:3,value:"التعاون",type:"story",duration:5,views:296,date:"2026-09-21",sample:true,coverStyle:"bird",videoUrl:"",desc:"هدم المطر الجسر الصغير فوق الجدول، فلم يستطع صغار الحيوانات العبور إلى المدرسة. جمع سامي أصدقاءه، فحمل كلٌّ منهم ما يستطيع، وبنوا معاً جسراً أجمل من الأول. قصة مثال مكتوبة بأسلوب أصلي."},
@@ -513,6 +644,8 @@ function seedStories(){
    {id:"ex9",title:"أغنية: هيا نتعاون",author:"أنشودة مثال من إعداد المكتبة",illustrator:"رسوم توضيحية أصلية",publisher:"مكتبة المدرسة (مثال)",grade:2,value:"التعاون",type:"song",duration:2.5,views:455,date:"2026-11-10",sample:true,coverStyle:"music",videoUrl:"",desc:"أنشودة جماعية عن متعة العمل معاً: يداً بيد نبني ونزرع ونلعب. أنشودة مثال مكتوبة بأسلوب أصلي."},
    {id:"ex10",title:"سمكة النهر الفضولية",author:"حكاية مثال من إعداد المكتبة",illustrator:"رسوم توضيحية أصلية",publisher:"مكتبة المدرسة (مثال)",grade:4,value:"الشجاعة",type:"story",duration:7,views:158,date:"2026-08-10",sample:true,coverStyle:"fish",videoUrl:"",desc:"أرادت السمكة الصغيرة اكتشاف ما وراء الصخور الكبيرة، فسألت الكبار أولاً وسبحت بحذر مع أصدقائها، ورجعت تحكي عن عالم جميل رأته بعينيها. قصة مثال مكتوبة بأسلوب أصلي."}
   ];
+  arr.forEach(function(s){ if(SEED_VIDEOS[s.id]) s.videoUrl=SEED_VIDEOS[s.id]; });
+  return arr;
 }
 </script>
 <script>
@@ -530,9 +663,14 @@ function save(silent){
 function load(){
   try{
     var raw=localStorage.getItem(LS_KEY);
-    if(raw){ var d=JSON.parse(raw); state.stories=d.stories||[]; state.favs=d.favs||[]; state.lists=d.lists||[]; state.theme=d.theme||"light"; return; }
+    if(raw){ var d=JSON.parse(raw); state.stories=d.stories||[]; state.favs=d.favs||[]; state.lists=d.lists||[]; state.theme=d.theme||"light"; applySeedVideos(); return; }
   }catch(e){}
   state.stories=seedStories(); state.favs=[]; state.lists=[]; state.theme="light"; save(true); pushBackup();
+}
+function applySeedVideos(){
+  var changed=false;
+  state.stories.forEach(function(s){ if(SEED_VIDEOS[s.id] && !s.videoUrl){ s.videoUrl=SEED_VIDEOS[s.id]; changed=true; } });
+  if(changed) save(true);
 }
 function getBackups(){ try{ return JSON.parse(localStorage.getItem(LS_BACKUPS)||"[]"); }catch(e){ return []; } }
 function pushBackup(){
@@ -554,6 +692,9 @@ function isFav(id){ return state.favs.indexOf(id)>=0; }
 
 /* ================= Navigation ================= */
 function show(view){
+  applyNavAccess();
+  if(view==="admin" && !isAdmin()){ toast("🔒 صفحة الإدارة مخصّصة للمشرف وحده"); openGate("login"); return; }
+  if(view==="lists" && isGuest()){ toast("🔒 المفضلة والقوائم تحتاج إلى حساب — سجّل الدخول أو أنشئ حساباً مجانياً"); openGate("login"); return; }
   lastView = view==="story" ? lastView : view;
   var views=["home","catalog","story","lists","admin","why","about"];
   views.forEach(function(v){ document.getElementById("view-"+v).classList.toggle("active", v===view); });
@@ -562,7 +703,7 @@ function show(view){
   if(view==="home") renderHome();
   if(view==="catalog") renderCatalog();
   if(view==="lists") renderLists();
-  if(view==="admin"){ renderAdmin(); renderBackups(); }
+  if(view==="admin"){ renderAdmin(); renderBackups(); renderMembers(); }
 }
 document.addEventListener("click",function(e){
   var n=e.target.closest("[data-nav]"); if(n){ e.preventDefault(); show(n.dataset.nav); }
@@ -573,6 +714,7 @@ document.getElementById("themeBtn").addEventListener("click",function(){ state.t
 function cardHTML(s){
   return '<div class="card" data-open="'+s.id+'" role="button" tabindex="0" aria-label="فتح قصة '+esc(s.title)+'">'
    +'<div class="cover">'+coverHTML(s)+(s.sample?'<span class="sample-tag">قصة مثال</span>':"")
+   +(isGuest()&&s.id!=="ex1"?'<span class="lock-badge">🔒 للأعضاء</span>':"")
    +'<span class="dur">⏱ '+durLabel(s.duration)+'</span>'
    +'<button class="fav-dot" data-fav="'+s.id+'" aria-label="المفضلة">'+(isFav(s.id)?"❤️":"🤍")+'</button></div>'
    +'<div class="card-body"><h3>'+esc(s.title)+'</h3><div class="pub">'+esc(s.publisher||"")+'</div>'
@@ -589,6 +731,7 @@ function bindCards(scope){
   });
 }
 function toggleFav(id){
+  if(isGuest()){ toast("🔒 المفضلة للأعضاء — أنشئ حساباً مجانياً أولاً"); openGate("register"); return; }
   var i=state.favs.indexOf(id);
   if(i>=0){ state.favs.splice(i,1); toast("أُزيلت من المفضلة"); } else { state.favs.push(id); toast("أُضيفت إلى المفضلة ❤"); }
   save(); refreshCurrent();
@@ -669,6 +812,7 @@ function ytEmbed(url){
 }
 function openStory(id){
   var s=byId(id); if(!s) return;
+  if(isGuest() && id!=="ex1"){ toast("🔒 هذه القصة للأعضاء — أنشئ حساباً مجانياً لمشاهدة كل القصص والأغاني"); openGate("register"); return; }
   s.views=(+s.views||0)+1; save(true);
   currentStoryId=id; renderStory(id); show("story"); renderStory(id);
 }
@@ -752,6 +896,7 @@ document.getElementById("createListBtn").addEventListener("click",function(){
   document.getElementById("newListName").value=""; save(); renderLists(); toast("أُنشئت القائمة بنجاح");
 });
 function openListModal(storyId){
+  if(isGuest()){ toast("🔒 القوائم للأعضاء — أنشئ حساباً مجانياً أولاً"); openGate("register"); return; }
   pendingListStory=storyId;
   var s=byId(storyId);
   document.getElementById("listModalStory").textContent="القصة: "+(s?s.title:"");
@@ -967,8 +1112,204 @@ document.getElementById("wipeBtn").addEventListener("click",function(){
   });
 });
 
+/* ================= Accounts & session (stored locally on this device only) ================= */
+var LS_USERS="maktaba-ghloudj-users", LS_SESSION="maktaba-ghloudj-session";
+var session=null;
+function getUsers(){ try{ return JSON.parse(localStorage.getItem(LS_USERS)||"[]"); }catch(e){ return []; } }
+function saveUsers(u){ try{ localStorage.setItem(LS_USERS, JSON.stringify(u)); }catch(e){} }
+function hashPw(pw,salt){
+  var h1=0xdeadbeef, h2=0x41c6ce57, s=String(salt)+"::"+String(pw);
+  for(var r=0;r<60;r++){
+    for(var i=0;i<s.length;i++){ var ch=s.charCodeAt(i); h1=Math.imul(h1^ch,2654435761); h2=Math.imul(h2^ch,1597334677); }
+    h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+    h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+    s=String(h2>>>0)+":"+String(h1>>>0);
+  }
+  return (h2>>>0).toString(16)+"-"+(h1>>>0).toString(16);
+}
+function makeSalt(){ return Math.random().toString(36).slice(2)+Date.now().toString(36); }
+function currentUser(){
+  if(!session||session.guest) return null;
+  var us=getUsers();
+  for(var i=0;i<us.length;i++) if(us[i].username===session.username) return us[i];
+  return null;
+}
+function isGuest(){ return !currentUser(); }
+function isAdmin(){ var u=currentUser(); return !!(u&&u.admin); }
+function roleLabel(u){ if(!u) return "زائر"; return u.admin ? "المشرف" : (u.role||"عضو"); }
+function setSession(sess,remember){
+  session=sess;
+  try{
+    localStorage.removeItem(LS_SESSION); sessionStorage.removeItem(LS_SESSION);
+    if(remember) localStorage.setItem(LS_SESSION, JSON.stringify(sess));
+    else sessionStorage.setItem(LS_SESSION, JSON.stringify(sess));
+  }catch(e){}
+  applyNavAccess();
+}
+function loadSession(){
+  try{ var r=localStorage.getItem(LS_SESSION)||sessionStorage.getItem(LS_SESSION); session=r?JSON.parse(r):null; }catch(e){ session=null; }
+  if(session && !session.guest && !currentUser()) session=null;
+}
+function clearSession(){ session=null; try{ localStorage.removeItem(LS_SESSION); sessionStorage.removeItem(LS_SESSION); }catch(e){} applyNavAccess(); }
+
+/* ================= Auth gate UI ================= */
+function switchAuthTab(tab){
+  document.getElementById("tabLogin").classList.toggle("on", tab==="login");
+  document.getElementById("tabRegister").classList.toggle("on", tab==="register");
+  document.getElementById("loginForm").classList.toggle("hidden", tab!=="login");
+  document.getElementById("registerForm").classList.toggle("hidden", tab!=="register");
+  document.getElementById("loginErr").classList.add("hidden");
+  document.getElementById("regErr").classList.add("hidden");
+  updateFirstNote();
+}
+function updateFirstNote(){
+  var el=document.getElementById("firstNote"); if(!el) return;
+  el.classList.toggle("hidden", getUsers().length>0);
+}
+function openGate(tab){
+  document.getElementById("authGate").classList.remove("hidden");
+  switchAuthTab(tab||"login");
+  var back=document.getElementById("gateBackBtn"), u=currentUser();
+  if(u){ back.classList.remove("hidden"); back.textContent="متابعة باسم «"+u.name+"» دون تغيير"; }
+  else back.classList.add("hidden");
+  window.scrollTo({top:0});
+}
+function closeGate(){ document.getElementById("authGate").classList.add("hidden"); }
+function enterApp(){ closeGate(); renderUserBox(); applyNavAccess(); show("home"); }
+function applyNavAccess(){
+  var b=document.getElementById("navAdmin"); if(!b) return;
+  var admin=isAdmin();
+  b.classList.toggle("hidden", !admin);
+  b.style.display = admin ? "" : "none";
+  if(admin) b.removeAttribute("hidden"); else b.setAttribute("hidden","");
+  b.setAttribute("aria-hidden", admin ? "false" : "true");
+}
+function renderUserBox(){
+  var box=document.getElementById("userBox"); if(!box) return;
+  var u=currentUser();
+  if(u){
+    box.innerHTML='<span class="user-chip">👤 <b>'+esc(u.name)+'</b><span class="chip sun">'+esc(roleLabel(u))+'</span></span><button class="btn btn-outline btn-sm" id="logoutBtn">خروج</button>';
+  } else {
+    box.innerHTML='<span class="user-chip">👀 <b>زائر</b></span><button class="btn btn-coral btn-sm" id="logoutBtn">تسجيل الدخول</button>';
+  }
+  document.getElementById("logoutBtn").addEventListener("click",function(){
+    if(currentUser()){ clearSession(); renderUserBox(); applyNavAccess(); toast("تم تسجيل الخروج. إلى اللقاء! 👋"); }
+    openGate("login");
+  });
+}
+document.getElementById("tabLogin").addEventListener("click",function(){ switchAuthTab("login"); });
+document.getElementById("tabRegister").addEventListener("click",function(){ switchAuthTab("register"); });
+document.getElementById("gateBackBtn").addEventListener("click",function(){ closeGate(); });
+document.querySelectorAll("[data-pwtoggle]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var inp=document.getElementById(b.dataset.pwtoggle); if(!inp) return;
+    inp.type = inp.type==="password" ? "text" : "password";
+    b.textContent = inp.type==="password" ? "👁" : "🙈";
+    inp.focus();
+  });
+});
+function validContact(v){
+  if(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return true;
+  var d=String(v).replace(/[\s+\-()]/g,"");
+  return /^\d{9,14}$/.test(d);
+}
+document.getElementById("loginForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var err=document.getElementById("loginErr");
+  var idf=document.getElementById("liId").value.trim(), pw=document.getElementById("liPw").value;
+  function fail(msg){ err.textContent=msg; err.classList.remove("hidden"); }
+  if(!idf||!pw){ fail("أدخل اسم المستخدم (أو البريد/الهاتف) وكلمة المرور."); return; }
+  var found=null;
+  getUsers().forEach(function(u){
+    if(u.username.toLowerCase()===idf.toLowerCase() || String(u.contact).toLowerCase()===idf.toLowerCase()) found=u;
+  });
+  if(!found){ fail("لا يوجد حساب بهذا الاسم أو البريد/الهاتف على هذا الجهاز. أنشئ حساباً جديداً من تبويب «إنشاء حساب»."); return; }
+  if(hashPw(pw,found.salt)!==found.pass){ fail("كلمة المرور غير صحيحة. تحقق منها وأعد المحاولة."); return; }
+  err.classList.add("hidden");
+  setSession({username:found.username}, document.getElementById("liRemember").checked);
+  toast("مرحباً بعودتك، "+found.name+"! 👋");
+  enterApp();
+});
+function pwStrength(pw){
+  var sc=0;
+  if(pw.length>=6) sc++;
+  if(pw.length>=10) sc++;
+  if(/\d/.test(pw)) sc++;
+  if(/[a-zA-Z]/.test(pw)) sc++;
+  if(/[^a-zA-Z0-9]/.test(pw) || (/[a-z]/.test(pw)&&/[A-Z]/.test(pw))) sc++;
+  return sc;
+}
+document.getElementById("rgPw").addEventListener("input",function(){
+  var pw=this.value, sc=pwStrength(pw), bar=document.getElementById("strengthBar"), lab=document.getElementById("strengthLabel");
+  var pct=[0,20,40,60,80,100][sc];
+  bar.style.width=pct+"%";
+  bar.style.background = sc<=1 ? "#B3261E" : (sc<=3 ? "#F5A800" : "#3E8914");
+  lab.textContent = !pw ? "" : ("قوة كلمة المرور: "+(sc<=1?"ضعيفة":(sc<=3?"متوسطة":"قوية")));
+});
+document.getElementById("registerForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var err=document.getElementById("regErr");
+  function fail(msg){ err.textContent=msg; err.classList.remove("hidden"); }
+  var name=document.getElementById("rgName").value.trim();
+  var username=document.getElementById("rgUser").value.trim();
+  var contact=document.getElementById("rgContact").value.trim();
+  var role=document.getElementById("rgRole").value;
+  var pw=document.getElementById("rgPw").value, pw2=document.getElementById("rgPw2").value;
+  if(!name){ fail("أدخل الاسم الكامل."); return; }
+  if(username.length<3){ fail("اسم المستخدم قصير: اكتب 3 أحرف على الأقل."); return; }
+  if(/\s/.test(username)){ fail("اسم المستخدم لا يجب أن يحتوي على مسافات."); return; }
+  if(!validContact(contact)){ fail("أدخل بريداً إلكترونياً صحيحاً أو رقم هاتف صحيحاً (9 أرقام على الأقل)."); return; }
+  if(pw.length<6){ fail("كلمة المرور قصيرة: 6 أحرف على الأقل."); return; }
+  if(pw!==pw2){ fail("كلمتا المرور غير متطابقتين. أعد كتابتهما."); return; }
+  var us=getUsers(), dup=false;
+  us.forEach(function(u){ if(u.username.toLowerCase()===username.toLowerCase()) dup=true; });
+  if(dup){ fail("اسم المستخدم «"+username+"» مستعمل من قبل على هذا الجهاز. اختر اسماً آخر."); return; }
+  var first = us.length===0;
+  var salt=makeSalt();
+  var user={name:name, username:username, contact:contact, role:role, admin:first, salt:salt, pass:hashPw(pw,salt), created:Date.now()};
+  us.push(user); saveUsers(us);
+  err.classList.add("hidden");
+  setSession({username:username}, true);
+  toast(first ? "أهلاً بك "+name+"! أنت أول حساب على هذا الجهاز فأصبحت «المشرف» 🌟" : "أهلاً بك "+name+"! أُنشئ حسابك بنجاح 🎉");
+  enterApp();
+});
+document.getElementById("guestBtn").addEventListener("click",function(){
+  setSession({guest:true}, false);
+  toast("تتصفح الآن كزائر: قصة «الملك العادل وحيوانات الغابة» مجانية بانتظارك 👀");
+  enterApp();
+});
+
+/* ================= Admin: members ================= */
+function renderMembers(){
+  var box=document.getElementById("membersList"); if(!box) return;
+  var us=getUsers(), me=currentUser();
+  if(!us.length){ box.innerHTML='<div class="empty">لا توجد حسابات مسجّلة على هذا الجهاز بعد.</div>'; return; }
+  box.innerHTML=us.map(function(u){
+    var self = me && me.username===u.username;
+    return '<div class="admin-row"><span class="info"><b>'+esc(u.name)
+     +(u.admin?' <span class="chip sun">المشرف</span>':' <span class="chip">'+esc(u.role||"عضو")+'</span>')
+     +(self?' <span class="chip sky">أنت</span>':"")
+     +'</b><small>اسم المستخدم: '+esc(u.username)+' • '+esc(u.contact)+'</small></span>'
+     +(!u.admin?'<button class="btn btn-teal btn-sm" data-promote="'+esc(u.username)+'">ترقية إلى مشرف</button>':"")
+     +(!self?'<button class="btn btn-danger btn-sm" data-del-user="'+esc(u.username)+'">حذف الحساب</button>':"")
+     +'</div>';
+  }).join("");
+  box.querySelectorAll("[data-promote]").forEach(function(b){ b.addEventListener("click",function(){
+    var us2=getUsers();
+    us2.forEach(function(u){ if(u.username===b.dataset.promote) u.admin=true; });
+    saveUsers(us2); renderMembers(); applyNavAccess(); toast("تمت ترقية «"+b.dataset.promote+"» إلى مشرف");
+  });});
+  box.querySelectorAll("[data-del-user]").forEach(function(b){ b.addEventListener("click",function(){
+    askConfirm("حذف الحساب","هل تريد حذف حساب «"+b.dataset.delUser+"» نهائياً من هذا الجهاز؟",function(){
+      saveUsers(getUsers().filter(function(u){ return u.username!==b.dataset.delUser; }));
+      renderMembers(); toast("حُذف الحساب");
+    });
+  });});
+}
+
 /* ================= Init ================= */
-load(); applyTheme(); show("home");
+load(); applyTheme(); loadSession(); renderUserBox(); applyNavAccess();
+if(session){ show("home"); } else { show("home"); openGate("login"); }
 </script>
 </body>
 </html>
